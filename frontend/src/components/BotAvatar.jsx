@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 
 const BotAvatar = ({ emotion }) => {
   // Map emotion to icon
@@ -20,6 +21,10 @@ const BotAvatar = ({ emotion }) => {
       {getIcon()}
     </div>
   );
+};
+
+BotAvatar.propTypes = {
+  emotion: PropTypes.string.isRequired,
 };
 
 export default BotAvatar;

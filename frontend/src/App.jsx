@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import BotAvatar from './components/BotAvatar';
 import ChatBubble from './components/ChatBubble';
-import { sendMessageToBackend, sendLearningFeedback } from './services/mockApi';
+import { sendMessageToBackend } from './services/mockApi';
 
 function App() {
   const [messages, setMessages] = useState([
@@ -41,9 +41,7 @@ function App() {
       setMessages(prev => [...prev, {
         id: Date.now() + 1,
         text: response.reply,
-        isBot: true,
-        isUnrecognized: response.isUnrecognized,
-        originalQuery: response.originalQuery
+        isBot: true
       }]);
       
       // Reset emotion to neutral after 5 seconds
@@ -53,28 +51,6 @@ function App() {
       setIsTyping(false);
       setBotEmotion('confused');
       setMessages(prev => [...prev, { id: Date.now(), text: "I'm having trouble connecting...", isBot: true }]);
-    }
-  };
-
-  const handleLearn = async (originalQuery, newResponse) => {
-    setIsTyping(true);
-    setBotEmotion('thinking');
-
-    try {
-      const resp = await sendLearningFeedback(originalQuery, newResponse);
-      setIsTyping(false);
-      setBotEmotion('happy');
-      
-      setMessages(prev => [...prev, {
-        id: Date.now(),
-        text: resp.message,
-        isBot: true
-      }]);
-      
-      setTimeout(() => setBotEmotion('neutral'), 3000);
-    } catch (error) {
-      console.error('Error sending learning feedback:', error);
-      setIsTyping(false);
     }
   };
 
@@ -94,8 +70,6 @@ function App() {
             key={msg.id} 
             message={msg} 
             isBot={msg.isBot} 
-            isUnrecognized={msg.isUnrecognized}
-            onLearn={handleLearn}
           />
         ))}
       </div>
