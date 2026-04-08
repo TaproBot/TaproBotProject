@@ -17,3 +17,4 @@ public class ChatResponse {
     private Object dataPayload; //If we find relevant response we attach them here, otherwise it will be null
     
 }
+
