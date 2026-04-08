@@ -49,6 +49,7 @@ function App() {
       // Reset emotion to neutral after 5 seconds
       setTimeout(() => setBotEmotion('neutral'), 5000);
     } catch (error) {
+      console.error('Error sending message:', error);
       setIsTyping(false);
       setBotEmotion('confused');
       setMessages(prev => [...prev, { id: Date.now(), text: "I'm having trouble connecting...", isBot: true }]);
@@ -72,6 +73,7 @@ function App() {
       
       setTimeout(() => setBotEmotion('neutral'), 3000);
     } catch (error) {
+      console.error('Error sending learning feedback:', error);
       setIsTyping(false);
     }
   };
