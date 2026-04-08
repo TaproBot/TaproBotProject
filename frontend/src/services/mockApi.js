@@ -39,9 +39,7 @@ export const sendMessageToBackend = async (text) => {
   if (!matchedKeyword) {
     return {
       reply: `I'm sorry, I don't have information about that yet.`,
-      emotion: "confused",
-      isUnrecognized: true,
-      originalQuery: text
+      emotion: "confused"
     };
   }
 
@@ -49,22 +47,6 @@ export const sendMessageToBackend = async (text) => {
   const responseData = knowledgeBase[matchedKeyword];
   return {
     reply: responseData.reply,
-    emotion: responseData.emotion,
-    isUnrecognized: false
-  };
-};
-
-export const sendLearningFeedback = async (originalQuery, newResponse) => {
-  await delay(800); // simulate latency
-  
-  // Update internal mock memory
-  knowledgeBase[originalQuery.toLowerCase()] = {
-    reply: newResponse,
-    emotion: "happy"
-  };
-
-  return {
-    status: "Success",
-    message: "Knowledge Base updated. I will remember this for next time!"
+    emotion: responseData.emotion
   };
 };
