@@ -1,121 +1,119 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React, { useState, useRef, useEffect } from 'react';
+import BotAvatar from './components/BotAvatar';
+import ChatBubble from './components/ChatBubble';
+import { sendMessageToBackend, sendLearningFeedback } from './services/mockApi';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [messages, setMessages] = useState([
+    { id: 1, text: "Hello! I am WanderBot. Where are you dreaming of traveling?", isBot: true }
+  ]);
+  const [inputValue, setInputValue] = useState('');
+  const [botEmotion, setBotEmotion] = useState('neutral');
+  const [isTyping, setIsTyping] = useState(false);
+  const chatHistoryRef = useRef(null);
+
+  // Auto-scroll to bottom
+  useEffect(() => {
+    if (chatHistoryRef.current) {
+      chatHistoryRef.current.scrollTop = chatHistoryRef.current.scrollHeight;
+    }
+  }, [messages, botEmotion]);
+
+  const handleSendMessage = async (e) => {
+    e.preventDefault();
+    if (!inputValue.trim()) return;
+
+    const userText = inputValue;
+    const userMessage = { id: Date.now(), text: userText, isBot: false };
+    
+    setMessages(prev => [...prev, userMessage]);
+    setInputValue('');
+    setIsTyping(true);
+    setBotEmotion('thinking');
+
+    try {
+      // Call our mock API
+      const response = await sendMessageToBackend(userText);
+      
+      setIsTyping(false);
+      setBotEmotion(response.emotion);
+      
+      setMessages(prev => [...prev, {
+        id: Date.now() + 1,
+        text: response.reply,
+        isBot: true,
+        isUnrecognized: response.isUnrecognized,
+        originalQuery: response.originalQuery
+      }]);
+      
+      // Reset emotion to neutral after 5 seconds
+      setTimeout(() => setBotEmotion('neutral'), 5000);
+    } catch (error) {
+      setIsTyping(false);
+      setBotEmotion('confused');
+      setMessages(prev => [...prev, { id: Date.now(), text: "I'm having trouble connecting...", isBot: true }]);
+    }
+  };
+
+  const handleLearn = async (originalQuery, newResponse) => {
+    setIsTyping(true);
+    setBotEmotion('thinking');
+
+    try {
+      const resp = await sendLearningFeedback(originalQuery, newResponse);
+      setIsTyping(false);
+      setBotEmotion('happy');
+      
+      setMessages(prev => [...prev, {
+        id: Date.now(),
+        text: resp.message,
+        isBot: true
+      }]);
+      
+      setTimeout(() => setBotEmotion('neutral'), 3000);
+    } catch (error) {
+      setIsTyping(false);
+    }
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className={`app-container state-${botEmotion}`}>
+      <div className="chat-header">
+        <BotAvatar emotion={botEmotion} />
+        <div className="header-info">
+          <h1>WanderBot AI</h1>
+          <p>{isTyping ? 'Typing...' : 'Online'}</p>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </div>
 
-      <div className="ticks"></div>
+      <div className="chat-history" ref={chatHistoryRef}>
+        {messages.map((msg) => (
+          <ChatBubble 
+            key={msg.id} 
+            message={msg} 
+            isBot={msg.isBot} 
+            isUnrecognized={msg.isUnrecognized}
+            onLearn={handleLearn}
+          />
+        ))}
+      </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <div className="chat-input-area">
+        <form className="input-form" onSubmit={handleSendMessage}>
+          <input 
+            type="text" 
+            placeholder="E.g. What packages do you have to Sigiriya?" 
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            disabled={isTyping}
+          />
+          <button type="submit" disabled={isTyping || !inputValue.trim()}>
+            ➤
+          </button>
+        </form>
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;
