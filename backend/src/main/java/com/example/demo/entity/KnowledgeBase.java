@@ -24,9 +24,6 @@ public class KnowledgeBase {
     @Column(name = "response_text", nullable = false, columnDefinition = "TEXT")
     private String responseText;
 
-    @Column(name = "is_learned")
-    private Boolean isLearned = false;
-
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 }
