@@ -6,6 +6,4 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface KnowledgeBaseRepository extends JpaRepository<KnowledgeBase, Integer> {
-
-    KnowledgeBase findByIntentKeyword(String intentKeyword);
 }
