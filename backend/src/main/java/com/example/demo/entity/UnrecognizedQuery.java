@@ -21,11 +21,10 @@ public class UnrecognizedQuery {
     @Column(name = "raw_query", nullable = false, columnDefinition = "TEXT")
     private String rawQuery;
 
-    @ManyToOne
-    @JoinColumn(name = "mapped_to_knowledge_id")
-    private KnowledgeBase mappedToKnowledge;
-
     private Boolean resolved = false;
+
+    @Column(name = "resolved_at")
+    private LocalDateTime resolvedAt;
 
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
