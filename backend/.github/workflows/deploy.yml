@@ -1,0 +1,90 @@
+name: PROD - Azure VM Backend CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - dev/test # Trigger when you push to the main branch
+
+jobs:
+  build-and-deploy:
+    name: Build and Deploy to Azure VM
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Build with Maven
+        run: mvn -B package --file pom.xml -DskipTests
+        env:
+          # Inject your Aiven MySQL database secrets here
+          DATASOURCE_URL: ${{ secrets.DATASOURCE_URL }}
+          DATASOURCE_USERNAME: ${{ secrets.DATASOURCE_USERNAME }}
+          DATASOURCE_PASSWORD: ${{ secrets.DATASOURCE_PASSWORD }}
+
+      - name: Rename JAR for deployment
+        run: mv target/*.jar backend-prod.jar
+
+      - name: Prepare Temp JAR (Atomic Upload Strategy)
+        run: mv backend-prod.jar backend-temp.jar
+
+      - name: Deploy JAR to Azure Staging Area
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.AZURE_VM_HOST }}
+          username: ${{ secrets.AZURE_VM_USERNAME }}
+          key: ${{ secrets.AZURE_VM_SSH_KEY }}
+          source: "backend-temp.jar"
+          target: "/home/${{ secrets.AZURE_VM_USERNAME }}/deploy_staging"
+          strip_components: 0
+
+      - name: Swap JAR and Restart Service
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.AZURE_VM_HOST }}
+          username: ${{ secrets.AZURE_VM_USERNAME }}
+          key: ${{ secrets.AZURE_VM_SSH_KEY }}
+          script: |
+            # Define Paths
+            STAGING_DIR="/home/${{ secrets.AZURE_VM_USERNAME }}/deploy_staging"
+            TEMP_JAR="$STAGING_DIR/backend-temp.jar"
+            FINAL_DIR="${{ secrets.AZURE_TARGET_DIR }}" 
+            LIVE_JAR="$FINAL_DIR/backend-prod.jar"
+            
+            # 1. Check if temp file arrived
+            echo "🔍 Checking for new deployment file..."
+            if [ -f "$TEMP_JAR" ]; then
+                echo "✅ New JAR found in staging area."
+            
+                # 2. Stop Service
+                echo "🛑 Stopping Backend Service..."
+                sudo systemctl stop springboot-backend.service
+            
+                # 3. Move Temp to Live (Overwrite)
+                echo "🔄 Moving file to protected directory..."
+                sudo mv $TEMP_JAR $LIVE_JAR
+            
+                # Ensure ownership is correct for Azure user
+                sudo chown azureuser:azureuser $LIVE_JAR
+                sudo chmod 500 $LIVE_JAR
+            
+                # 4. Start Service
+                echo "🚀 Starting Backend Service..."
+                sudo systemctl start springboot-backend.service
+            
+                # Cleanup staging folder
+                rm -rf $STAGING_DIR
+            
+                echo "✅ Deployment Complete."
+            else
+                echo "❌ Error: Temporary JAR file not found. Deployment aborted."
+                exit 1
+            fi
