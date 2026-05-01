@@ -1,7 +1,7 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
 
-const apiUrl = import.meta.env.VITE_BACKEND_BASE_URL;
+const apiUrl = import.meta.env.VITE_BACKEND_BASE_URL; // backend URL
 
 const AdminPanel = ({ onClose }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
