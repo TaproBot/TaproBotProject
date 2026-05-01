@@ -1,0 +1,93 @@
+name: PROD - Azure VM Frontend CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - dev/test # Trigger matching your backend branch
+    paths:
+      - "frontend/**" # ONLY triggers when the frontend folder changes
+
+jobs:
+  build-and-deploy-frontend:
+    name: Build and Deploy Frontend to Azure VM
+    runs-on: ubuntu-latest
+
+    # Sets the default folder for all 'run' commands in this job
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    environment: production
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          # Critical for monorepos: tells GitHub where to find the lockfile for caching
+          cache-dependency-path: "./frontend/package-lock.json"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: npm run build
+        env:
+          # Inject your Vite environment variables here
+          # Make sure these are added to your GitHub Production Environment Secrets
+          VITE_ADMIN_PASSCODE: ${{ secrets.VITE_ADMIN_PASSCODE }}
+          VITE_BACKEND_BASE_URL: ${{ secrets.VITE_BACKEND_BASE_URL }}
+
+      - name: Deploy to Azure VM Staging
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.AZURE_VM_HOST }}
+          username: ${{ secrets.AZURE_VM_USERNAME }}
+          key: ${{ secrets.AZURE_VM_SSH_KEY }}
+          # Uploads the compiled assets from the Vite 'dist' folder
+          source: "frontend/dist/*"
+          target: "/home/${{ secrets.AZURE_VM_USERNAME }}/frontend-temp"
+          # Strips the top 2 directories (frontend/dist/) so files go directly into temp
+          strip_components: 2
+
+      - name: Swap Folders and Restart Nginx
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.AZURE_VM_HOST }}
+          username: ${{ secrets.AZURE_VM_USERNAME }}
+          key: ${{ secrets.AZURE_VM_SSH_KEY }}
+          script: |
+            # 1. Define paths
+            echo "🗺️ Defining paths..."
+            TEMP_DIR="/home/${{ secrets.AZURE_VM_USERNAME }}/frontend-temp"
+            LIVE_DIR="/var/www/html" # Standard Nginx document root
+
+            # 2. Ensure live dir exists
+            echo "📁 Ensuring live directory exists..."
+            sudo mkdir -p $LIVE_DIR
+
+            # 3. Clean the Live Directory safely
+            echo "🧹 Cleaning the live directory..."
+            sudo rm -rf $LIVE_DIR/*
+
+            # 4. Move new files from Temp to Live
+            echo "🚚 Moving new files to live directory..."
+            sudo mv $TEMP_DIR/* $LIVE_DIR/
+
+            # 5. Cleanup Temp
+            echo "🗑️ Cleaning up temporary files..."
+            rm -rf $TEMP_DIR
+
+            # 6. Set Permissions (Ensure Nginx can read them)
+            echo "🔐 Setting permissions for Nginx..."
+            sudo chown -R www-data:www-data $LIVE_DIR
+            sudo chmod -R 755 $LIVE_DIR
+
+            # 7. Restart Nginx
+            echo "🔄 Reloading Nginx..."
+            sudo systemctl reload nginx
+            echo "🚀 Frontend Deployment Successful!"
