@@ -3,7 +3,7 @@ import BotAvatar from "./components/BotAvatar";
 import ChatBubble from "./components/ChatBubble";
 import AdminPanel from "./components/AdminPanel";
 
-const apiUrl = import.meta.env.VITE_BACKEND_BASE_URL;
+const apiUrl = import.meta.env.VITE_BACKEND_BASE_URL; // backend URL
 
 function App() {
   const [showAdmin, setShowAdmin] = useState(false); // <-- Admin visibility state
