@@ -3,6 +3,8 @@ import BotAvatar from "./components/BotAvatar";
 import ChatBubble from "./components/ChatBubble";
 import AdminPanel from "./components/AdminPanel";
 
+const apiUrl = import.meta.env.VITE_BACKEND_BASE_URL;
+
 function App() {
   const [showAdmin, setShowAdmin] = useState(false); // <-- Admin visibility state
 
@@ -63,7 +65,7 @@ function App() {
 
     try {
       // Connect to your real Spring Boot backend
-      const response = await fetch("http://localhost:8080/api/chat", {
+      const response = await fetch(`${apiUrl}/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
