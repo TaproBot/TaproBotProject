@@ -1,91 +1,76 @@
-# AIWanderBot - Environment Setup Guide
+# TaproBot — Virtual Travel Assistant 🌴🤖
 
-Welcome to the AIWanderBot project! Follow these steps to get your local environment up and running.
+**TaproBot** is an enterprise-grade, machine learning-powered Virtual Travel Assistant engineered specifically to streamline Sri Lankan tourism logistics, provide predictive localized problem mitigation, and route static administrative FAQs.
 
----
-
-## Prerequisites
-
-Before you begin, ensure you have the following installed on your machine:
-
-- **Git** (to clone the repo)
-- **Node.js & npm** (for the React frontend)
-- **Java Development Kit (JDK) 21** (for the Spring Boot backend)
-- **MySQL Community Server** (the database engine)
-- **MySQL Workbench** (GUI for managing the database)
-- **IDE** (VS Code, IntelliJ, Eclipse, etc.)
+Built using a strict **3-Tier Full-Stack Architecture**, TaproBot processes conversational natural language queries to return dynamic travel packages tightly coupled with proactive safety and cultural advisories.
 
 ---
 
-## Step 1: Clone the Repository
+## 🏗️ System Architecture Overview
 
-Clone the project to your local machine and navigate into the folder:
+TaproBot isolates application logic across three dedicated layers to guarantee enterprise scalability, transactional safety, and optimal performance:
+
+1. **Presentation Layer (Frontend UI):** A highly responsive, accessible single-page application built with **React** and **Vite**. It features dynamic state execution, customizable visual themes mapping bot emotion states, and an administrative control interface.
+2. **Application Logic Layer (Spring Boot Backend):** Built atop **Java 17** and **Spring Boot**, this layer orchestrates RESTful communication, handles Lazy Fetch optimizations, enforces transaction lifecycles (`@Transactional`), and hosts the embedded **Apache OpenNLP** Natural Language Inference Engine.
+3. **Data Persistence Layer (MySQL Relational Storage):** A fully normalized relational database (`taprobot_db`) executing derived entity graph searches. It enforces referential integrity across parent `destinations` keys mapping transactional `travel_packages` and risk framework `travel_advisories`.
+
+---
+
+## ✨ Key Capabilities
+
+- **🧠 Embedded OpenNLP Maximum Entropy Engine:** Compiles custom statistical matrices over text tokens in memory (`detectIntent()`) to categorize complex conversational queries above a strict `0.65` confidence boundary.
+- **🛡️ Predictive Logistical Problem Mitigation:** Utilizes compound Data Transfer Objects (DTOs) to deliver seamless travel itineraries alongside automated, contextual risk warnings (e.g., heat exhaustion alerts, unmetered tuk-tuk exploitation notices, sacred site dress code laws).
+- **🔄 Active Machine Learning Feedback Loop:** Implements an unclassified utterance tracking system. Out-of-scope strings falling below operational confidence limits are securely persisted to MySQL, automatically updating the React Administrative Dashboard for **Human-In-The-Loop (HITL)** reinforcement mapping.
+- **⚡ Hot-Reloading Classifier Matrices:** Incorporates self-healing disk extraction protocols. Administrators can instantly map isolated noise strings to valid database keys and recompile categorizer weights into runtime memory without forcing JVM execution restarts.
+
+---
+
+## 🚀 Local Development Setup
+
+### 1. Prerequisites
+
+- **Node.js** (v18.0+ recommended)
+- **Java Development Kit (JDK)** 17
+- **MySQL Server** (v8.0+)
+- **Maven**
+
+### 2. Frontend Installation (React + Vite)
+
+Navigate to the root frontend directory, install dependencies, and spin up the local development server utilizing fast Hot Module Replacement (HMR):
 
 ```bash
-git clone <repository-url>
-cd AIWanderBot
+# Install core frontend packages
+npm install
+
+# Create a .env file in the root and copy the .env.example variables to it and update with your correct values.
+VITE_ADMIN_PASSCODE=1234
+VITE_BACKEND_BASE_URL=http://localhost:8080/api
+
+# Execute local Vite development server
+npm run dev
 ```
 
----
+### 3. Database Initialization (MySQL)
 
-## Step 2: Database Setup
+TaproBot relies on a pre-configured relational schema and an initial base matrix of travel logistics to operationalize the Natural Language inference engine.
 
-The backend requires a MySQL database to store knowledge base data, travel packages, and session data.
+1. Connect to your local MySQL instance using your preferred client (e.g., MySQL Workbench, DBeaver, or CLI).
+2. Execute the complete **`init.sql`** script located in the database directory. This execution autonomously:
+   - Purges legacy schemas and provisions the clean `taprobot_db` database.
+   - Compiles the 5 primary normalized tables (`destinations`, `travel_packages`, `travel_advisories`, `knowledge_base`, and `unrecognized_queries`).
+   - Seeds all core baseline training strings, activity matrices, and predictive logistical mitigation notices.
 
-1. Open **MySQL Workbench**.
-2. Connect to your local MySQL server.
-3. Open the file `database/init.sql` from this repository inside MySQL Workbench.
-4. Execute the script (click the lightning bolt icon ⚡️). 
-   - *This will automatically create the `aiwanderbot_db` database and all required tables.*
+### 4. Backend Setup (Spring Boot)
 
-**Important Data Configuration:**
-The `backend/src/main/resources/application.properties` file is configured with the following defaults:
-- **Port:** `3306`
-- **Username:** `root`
-- **Password:** `<blank>` (no password)
+1. Navigate to the `.env.example` sample environment variables asset located in `src/main/resources/`.
+2. Create a new `.env` file in the `src/main/resources/` and add the `.env.example` environment variables and update it with your correct values.
 
-> **Note:** If your local MySQL `root` user has a password, you must add it to the `spring.datasource.password` property in your `application.properties` file locally. **Do not commit your personal password to the repository.**
+```.env.example
+# Database
+DATASOURCE_URL=jdbc:mysql://localhost:3306/taprobot_db
+DATASOURCE_USERNAME=root
+DATASOURCE_PASSWORD=123456
+```
 
----
-
-## Step 3: Backend Setup (Spring Boot)
-
-The backend is a Java Spring Boot application that provides RESTful APIs for the frontend.
-
-1. Open the `backend/` folder in your preferred Java IDE (like IntelliJ or VS Code).
-2. Allow Maven to resolve and download the dependencies.
-3. Run the main application file: `AiWanderBotApplication.java`.
-   - *Alternatively, from the terminal, navigate to the `backend` folder and run `./mvnw spring-boot:run` (Mac/Linux) or `mvnw.cmd spring-boot:run` (Windows).*
-4. The backend should now be running on `http://localhost:8080`.
-
----
-
-## Step 4: Frontend Setup (React)
-
-The frontend is a React application built using Vite.
-
-1. Open a terminal and navigate to the `frontend/` directory:
-   ```bash
-   cd frontend
-   ```
-2. Install the necessary Node.js packages:
-   ```bash
-   npm install
-   ```
-3. Start the Vite development server:
-   ```bash
-   npm run dev
-   ```
-   *(Or `npm start` depending on the script).*
-4. The frontend should now be running and accessible via your browser (usually at `http://localhost:5173` or `http://localhost:3000`).
-
----
-
-## Troubleshooting
-
-- **"Failed to Connect to MySQL at 127.0.0.1:3306"**: Make sure your MySQL Community Server is actually running.
-  - **On Mac**: Check System Settings > MySQL, or run `brew services start mysql`.
-  - **On Windows**: Open the "Services" app from the Start menu, look for "MySQL80" (or similar), right-click and select "Start".
-- **Frontend dependency errors**: Delete your `node_modules` folder and run `npm install` again.
-
-Happy coding! 🎉
+3. Create a running configuration in IntelliJ IDEA and configure the .env file, JDK, and other configurations.
+4. Now you can run the related configuration. Its start the backend server immediately.
