@@ -28,8 +28,8 @@ public class AdminService {
     private final DestinationRepository destinationRepo;
     private final OpenNlpIntentService nlpService;
 
-    // File path configured to maintain synchronized alignment with OpenNLP inputs
-    private static final String TRAINING_FILE_PATH = "src/main/resources/intents.train";
+    // Ensures physical updates route exclusively to the local root execution file
+    private static final String TRAINING_FILE_PATH = "intents.train";
 
     @Transactional(readOnly = true)
     public List<UnrecognizedQuery> getPendingQueries() {
