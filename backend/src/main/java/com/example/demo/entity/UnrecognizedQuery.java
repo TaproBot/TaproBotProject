@@ -1,9 +1,7 @@
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
@@ -12,6 +10,7 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class UnrecognizedQuery {
 
     @Id
@@ -21,6 +20,8 @@ public class UnrecognizedQuery {
     @Column(name = "raw_query", nullable = false, columnDefinition = "TEXT")
     private String rawQuery;
 
+    @Builder.Default
+    @Column(nullable = false)
     private Boolean resolved = false;
 
     @Column(name = "resolved_at")

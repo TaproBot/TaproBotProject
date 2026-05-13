@@ -1,20 +1,20 @@
 package com.example.demo.service;
 
-import java.util.List;
-
+import com.example.demo.dto.ChatResponse;
+import com.example.demo.dto.DestinationResponsePayload;
 import com.example.demo.dto.IntentResult;
+import com.example.demo.entity.Destination;
+import com.example.demo.entity.KnowledgeBase;
+import com.example.demo.entity.UnrecognizedQuery;
+import com.example.demo.repository.DestinationRepository;
+import com.example.demo.repository.KnowledgeBaseRepository;
+import com.example.demo.repository.UnrecognizedQueryRepository;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import com.example.demo.dto.ChatResponse;
-import com.example.demo.entity.KnowledgeBase;
-import com.example.demo.entity.TravelPackage;
-import com.example.demo.entity.UnrecognizedQuery;
-import com.example.demo.repository.KnowledgeBaseRepository;
-import com.example.demo.repository.TravelPackageRepository;
-import com.example.demo.repository.UnrecognizedQueryRepository;
-
-import lombok.RequiredArgsConstructor;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -22,75 +22,110 @@ import lombok.RequiredArgsConstructor;
 public class ChatService {
 
     private final KnowledgeBaseRepository knowledgeRepo;
-    private final TravelPackageRepository packageRepo;
+    private final DestinationRepository destinationRepo;
     private final UnrecognizedQueryRepository unrecognizedRepo;
-
-    // Inject your new NLP Service
     private final OpenNlpIntentService nlpService;
 
-    // Define a minimum confidence threshold
+    // Explicit classification degradation boundary
     private static final double MIN_CONFIDENCE_THRESHOLD = 0.65;
 
+    @Transactional
     public ChatResponse processUserQuery(String userInput) {
 
-        // Ask OpenNLP what the user wants
+        // 1. Natural Language Inference Execution
         IntentResult nlpResult = nlpService.detectIntent(userInput);
-        String detectedIntent = nlpResult.intent();
+        String detectedIntent = nlpResult.intent().trim();
 
-        log.info("NLP Detected Intent: {} | Confidence: {}", detectedIntent, nlpResult.confidence());
+        log.info("NLP Inference Pipeline Executed -> Resolved Intent: [{}] | Statistical Confidence: [{}]",
+                detectedIntent, nlpResult.confidence());
 
-        // Evaluate Confidence
+        // 2. Validate Operational Inference Threshold
         if (nlpResult.confidence() >= MIN_CONFIDENCE_THRESHOLD) {
 
-            // Try matching with dynamic travel packages first
-            List<TravelPackage> packages = packageRepo.findByDestinationContainingIgnoreCase(detectedIntent);
-            if (!packages.isEmpty()) {
+            // Route Path A: Evaluate Relational Entities (Dynamic Travel & Mitigation Graph)
+            List<Destination> destinations = destinationRepo.findByFuzzyName(detectedIntent);
+
+            if (!destinations.isEmpty()) {
+                // Take the first match. This could be enhanced with disambiguation logic if multiple results are found.
+                Destination dest = destinations.get(0);
+                log.debug("Target Location Entity Graph Fetched -> ID: [{}] | Location: [{}]", dest.getId(), dest.getName());
+
+                // Construct decentralized payload cleanly mapping child sub-collections
+                DestinationResponsePayload payload = DestinationResponsePayload.builder()
+                        .destinationName(dest.getName())
+                        .region(dest.getRegion())
+                        .bestSeason(dest.getBestSeason())
+                        .packages(dest.getTravelPackages().stream()
+                                .map(pkg -> DestinationResponsePayload.TravelPackageDTO.builder()
+                                        .id(pkg.getId())
+                                        .title(pkg.getTitle())
+                                        .description(pkg.getDescription())
+                                        .price(pkg.getPrice())
+                                        .durationDays(pkg.getDurationDays())
+                                        .build())
+                                .toList())
+                        .advisories(dest.getTravelAdvisories().stream()
+                                .map(adv -> DestinationResponsePayload.TravelAdvisoryDTO.builder()
+                                        .id(adv.getId())
+                                        .category(adv.getCategory())
+                                        .advisoryText(adv.getAdvisoryText())
+                                        .severityLevel(adv.getSeverityLevel())
+                                        .build())
+                                .toList())
+                        .build();
+
                 return new ChatResponse(
-                        "I found some wonderful travel options for " + detectedIntent + "!",
+                        "I have retrieved complete logistics, tour packages, and regional advisories for " + dest.getName() + ".",
                         "POSITIVE",
-                        packages
+                        payload
                 );
             }
 
-            // Try matching with static knowledge base
-            List<KnowledgeBase> allKnowledge = knowledgeRepo.findAll();
-            for (KnowledgeBase kb : allKnowledge) {
-                if (detectedIntent.equalsIgnoreCase(kb.getIntentKeyword())) {
-                    return new ChatResponse(
-                            kb.getResponseText(),
-                            "NEUTRAL",
-                            null
-                    );
-                }
+            // Route Path B: Evaluate Location-Independent Core FAQs
+            List<KnowledgeBase> kbMatches = knowledgeRepo.findByFuzzyIntentKeyword(detectedIntent);
+
+            if (!kbMatches.isEmpty()) {
+                // Take the first match. This could be enhanced with disambiguation logic if multiple results are found.
+                KnowledgeBase kb = kbMatches.get(0);
+                log.debug("Core Knowledge Entity Executed -> Key: [{}]", kb.getIntentKeyword());
+                return new ChatResponse(
+                        kb.getResponseText(),
+                        "NEUTRAL",
+                        null
+                );
             }
         }
 
-        // THE ACTIVE LOOP: Confidence is too low, or intent wasn't in DB
+        // 3. Fallback Route: Active Human-In-The-Loop Handling
+        return handleUnrecognizedQuery(userInput);
+    }
+
+    protected ChatResponse handleUnrecognizedQuery(String userInput) {
         String cleanInput = userInput.trim().toLowerCase();
 
-        // Guard Case 1: Don't log empty or completely blank queries
+        // Safety verification check: filter whitespace edge cases
         if (cleanInput.isEmpty()) {
             return new ChatResponse(
-                    "Please type a question so I can help you!",
+                    "Please provide a specific query or location so I can assist you effectively.",
                     "NEUTRAL",
                     null
             );
         }
 
-        // THE ACTIVE LOOP: Confidence is too low, or intent wasn't in DB
+        // Prevent Duplicate Database Records via Index Checks
         if (!unrecognizedRepo.existsByRawQueryIgnoreCaseAndResolvedFalse(cleanInput)) {
-            UnrecognizedQuery unknown = new UnrecognizedQuery();
-            unknown.setRawQuery(cleanInput);
-            unknown.setResolved(false);
+            UnrecognizedQuery unknown = UnrecognizedQuery.builder()
+                    .rawQuery(cleanInput)
+                    .resolved(false)
+                    .build();
             unrecognizedRepo.save(unknown);
-            log.info("Logged new unrecognized query: {}", cleanInput);
+            log.info("Logged Unrecognized User Utterance -> Captured Query: [{}]", cleanInput);
         } else {
-            log.warn("Ignored duplicate query: {}", cleanInput);
+            log.warn("Ignored Duplicated Ambiguous Request -> Query: [{}]", cleanInput);
         }
 
         return new ChatResponse(
-                "I'm sorry, I don't quite understand that request yet. I have logged it so my " +
-                        "administrative team can teach me exactly how to help you next time!",
+                "I apologize, but I do not currently understand that specific inquiry. I have logged this phrase securely to our Active Training Center for human assessment.",
                 "APOLOGETIC",
                 null
         );
