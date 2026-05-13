@@ -123,7 +123,7 @@ function App() {
           <div className="flex-grow flex justify-between items-center">
             <div>
               <h1 className="text-lg sm:text-xl font-bold text-sand-800 tracking-tight">
-                TaproBot AI
+                TaproBot
               </h1>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span
