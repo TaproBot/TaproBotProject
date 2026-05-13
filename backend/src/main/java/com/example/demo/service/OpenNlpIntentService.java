@@ -1,16 +1,18 @@
 package com.example.demo.service;
 
 import com.example.demo.dto.IntentResult;
+import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import opennlp.tools.doccat.*;
 import opennlp.tools.tokenize.WhitespaceTokenizer;
 import opennlp.tools.util.*;
 import org.springframework.stereotype.Service;
 
-import jakarta.annotation.PostConstruct; // Note: javax changed to jakarta in newer Spring Boot
-
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 @Service
 @Slf4j
@@ -18,12 +20,30 @@ public class OpenNlpIntentService {
 
     private DoccatModel model;
 
+    // Configured to target the application's root execution working directory
+    private static final String EXTERNAL_FILE_PATH = "intents.train";
+
     @PostConstruct
     public void initializeIntentModel() {
         try {
-            // Load the training file from the resources folder
-            InputStreamFactory dataIn = new MarkableFileInputStreamFactory(
-                    new File("src/main/resources/intents.train"));
+            Path targetPath = Paths.get(EXTERNAL_FILE_PATH);
+
+            // AUTOMATED PRODUCTION EXTRACTION: Check if external matrix is missing from disk
+            if (!Files.exists(targetPath)) {
+                log.info("External training asset missing. Deploying baseline matrix from internal JAR root...");
+
+                // Read base default stream packaged internally at the root of the executable archive
+                try (InputStream resourceStream = getClass().getResourceAsStream("/intents.train")) {
+                    if (resourceStream == null) {
+                        throw new FileNotFoundException("Internal resource payload '/intents.train' absent from package root.");
+                    }
+                    Files.copy(resourceStream, targetPath);
+                    log.info("Successfully provisioned physical baseline training matrix to execution directory.");
+                }
+            }
+
+            // Execute compilation parsing strictly against the fully accessible working file
+            InputStreamFactory dataIn = new MarkableFileInputStreamFactory(targetPath.toFile());
             ObjectStream<String> lineStream = new PlainTextByLineStream(dataIn, StandardCharsets.UTF_8);
             ObjectStream<DocumentSample> sampleStream = new DocumentSampleStream(lineStream);
 
