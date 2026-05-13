@@ -1,27 +1,31 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 
-const apiUrl = import.meta.env.VITE_BACKEND_BASE_URL; // backend URL
+const apiUrl = import.meta.env.VITE_BACKEND_BASE_URL;
 
 const AdminPanel = ({ onClose }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [passcode, setPasscode] = useState("");
   const [queries, setQueries] = useState([]);
+  const [availableIntents, setAvailableIntents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [mappingInputs, setMappingInputs] = useState({});
-  const [availableIntents, setAvailableIntents] = useState([]);
 
-  // Security Check using the .env variable
   const handleLogin = (e) => {
     e.preventDefault();
     if (passcode === import.meta.env.VITE_ADMIN_PASSCODE) {
       setIsAuthenticated(true);
-      fetchDashboardData();
     } else {
-      alert("Incorrect Passcode");
+      alert("Invalid administrative clearance passcode.");
       setPasscode("");
     }
   };
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchDashboardData();
+    }
+  }, [isAuthenticated]);
 
   const fetchDashboardData = async () => {
     setLoading(true);
@@ -31,15 +35,19 @@ const AdminPanel = ({ onClose }) => {
         fetch(`${apiUrl}/admin/intents`),
       ]);
 
+      if (!queriesRes.ok || !intentsRes.ok)
+        throw new Error("Synchronization stream parsing fault");
+
       const queriesData = await queriesRes.json();
       const intentsData = await intentsRes.json();
 
       setQueries(queriesData);
       setAvailableIntents(intentsData);
     } catch (error) {
-      console.error("Failed to fetch dashboard data", error);
+      console.error("Dashboard initialization failure:", error);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   const handleSelectChange = (id, value) => {
@@ -47,23 +55,28 @@ const AdminPanel = ({ onClose }) => {
   };
 
   const handleDelete = async (id) => {
-    if (!globalThis.confirm("Are you sure you want to discard this query?"))
+    if (
+      !globalThis.confirm(
+        "Confirm deletion of isolated noise query sequence from logging engine?",
+      )
+    )
       return;
 
     try {
-      await fetch(`${apiUrl}/admin/unrecognized/${id}`, {
+      const res = await fetch(`${apiUrl}/admin/unrecognized/${id}`, {
         method: "DELETE",
       });
-      setQueries(queries.filter((q) => q.id !== id));
+      if (!res.ok) throw new Error("Transaction state execution timeout");
+      setQueries((prev) => prev.filter((q) => q.id !== id));
     } catch (error) {
-      console.error("Failed to delete", error);
+      console.error("Purge command dispatch failed:", error);
     }
   };
 
   const handleTrain = async (id) => {
     const intentKeyword = mappingInputs[id];
     if (!intentKeyword)
-      return alert("Please select an intent from the dropdown.");
+      return alert("Select a base intent parameter to target mapping.");
 
     try {
       const response = await fetch(`${apiUrl}/admin/train`, {
@@ -73,55 +86,59 @@ const AdminPanel = ({ onClose }) => {
       });
 
       if (response.status === 409) {
-        // 409 Conflict = Duplicate
         alert(
-          "Duplicate Warning: The bot has already learned this exact phrase. Please discard it.",
+          "Verification Warning: NLP categorizer matrices already map identical lexical sequences.",
         );
         return;
       }
 
-      if (!response.ok) throw new Error("Training failed");
+      if (!response.ok) throw new Error("Model parameter payload rejection");
 
-      setQueries(queries.filter((q) => q.id !== id));
+      setQueries((prev) => prev.filter((q) => q.id !== id));
       setMappingInputs((prev) => {
         const newState = { ...prev };
         delete newState[id];
         return newState;
       });
     } catch (error) {
-      console.error("Failed to train model", error);
-      alert("Something went wrong during training.");
+      console.error("Active execution sequence training failed:", error);
+      alert("Engine interface exception execution fault encountered.");
     }
   };
 
-  // The Login Screen
   if (!isAuthenticated) {
     return (
-      <div className="absolute inset-0 bg-sand-800/90 backdrop-blur-md z-50 flex items-center justify-center rounded-3xl">
-        <div className="bg-white p-8 rounded-2xl shadow-xl w-80 relative">
+      <div className="absolute inset-0 bg-sand-900/90 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-[fadeIn_0.2s_ease-out]">
+        <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-2xl w-full max-w-sm relative border border-white/20">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-sand-600 hover:text-sand-800"
+            className="absolute top-4 right-4 w-8 h-8 rounded-full bg-sand-100 flex items-center justify-center text-sand-600 hover:bg-sand-200 hover:text-sand-900 transition-colors"
           >
             ✕
           </button>
-          <h2 className="text-xl font-bold text-sand-800 mb-4 text-center">
-            Admin Access
-          </h2>
-          <form onSubmit={handleLogin} className="flex flex-col gap-4">
+          <div className="text-center mb-6">
+            <span className="text-3xl">🔒</span>
+            <h2 className="text-xl font-bold text-sand-900 mt-2 tracking-tight">
+              Administrative Authentication
+            </h2>
+            <p className="text-xs text-sand-600 mt-1">
+              Provide core framework operator validation credentials.
+            </p>
+          </div>
+          <form onSubmit={handleLogin} className="flex flex-col gap-3.5">
             <input
               type="password"
-              placeholder="Enter PIN"
+              placeholder="••••"
               value={passcode}
               onChange={(e) => setPasscode(e.target.value)}
-              className="px-4 py-2 border border-sand-300 rounded-lg text-center tracking-widest outline-none focus:border-sand-600"
+              className="px-4 py-3 border border-sand-300 rounded-xl text-center tracking-[0.5em] text-lg outline-none focus:border-sand-800 focus:ring-2 focus:ring-sand-200 font-bold transition-all"
               autoFocus
             />
             <button
               type="submit"
-              className="bg-sand-800 text-white py-2 rounded-lg hover:bg-sand-600 transition"
+              className="bg-sand-800 text-white py-3 rounded-xl font-bold hover:bg-sand-700 active:scale-95 transition-all duration-200 shadow-md"
             >
-              Unlock
+              Verify Session Identity
             </button>
           </form>
         </div>
@@ -129,42 +146,30 @@ const AdminPanel = ({ onClose }) => {
     );
   }
 
-  // The Dashboard Screen
-  let dashboardContent;
-  if (loading) {
-    dashboardContent = (
-      <p className="text-center mt-10 text-sand-600">Loading...</p>
-    );
-  } else if (queries.length === 0) {
-    dashboardContent = (
-      <div className="text-center mt-20 text-sand-600">
-        <span className="text-4xl">🎉</span>
-        <p className="mt-2">
-          No pending queries. The model is fully optimized.
-        </p>
-      </div>
-    );
-  } else {
-    dashboardContent = (
-      <div className="flex flex-col gap-4">
+  const getOperationalLogsUi = () => {
+    return (
+      <div className="flex flex-col gap-3.5 pb-4">
         {queries.map((q) => (
           <div
             key={q.id}
-            className="bg-sand-100 p-4 rounded-xl border border-sand-200 flex flex-col gap-3"
+            className="bg-sand-50/80 p-4 rounded-2xl border border-sand-200/80 flex flex-col gap-3 shadow-xs transition-all hover:border-sand-300"
           >
             <div>
-              <p className="text-xs text-sand-600 uppercase">User Question:</p>
-              <p className="font-medium text-sand-800">"{q.rawQuery}"</p>
+              <span className="text-[10px] font-bold text-sand-500 uppercase tracking-wider block">
+                Raw Execution Input Sequence:
+              </span>
+              <p className="font-semibold text-sand-900 text-xs sm:text-sm mt-0.5 leading-snug">
+                "{q.rawQuery}"
+              </p>
             </div>
-            <div className="flex gap-2">
-              {/* NEW: The Dropdown Selection */}
+            <div className="flex flex-wrap sm:flex-nowrap gap-2 pt-1.5 border-t border-sand-200/60">
               <select
                 value={mappingInputs[q.id] || ""}
                 onChange={(e) => handleSelectChange(q.id, e.target.value)}
-                className="flex-grow px-3 py-2 text-sm border border-sand-300 rounded-lg outline-none focus:border-sand-600 bg-white"
+                className="flex-grow px-3 py-2 text-xs border border-sand-300 rounded-lg outline-none focus:border-sand-800 bg-white font-medium text-sand-800 min-w-[140px]"
               >
                 <option value="" disabled>
-                  -- Select Intent --
+                  -- Target Parameter --
                 </option>
                 {availableIntents.map((intent) => (
                   <option key={intent} value={intent}>
@@ -172,49 +177,93 @@ const AdminPanel = ({ onClose }) => {
                   </option>
                 ))}
               </select>
-
-              <button
-                onClick={() => handleTrain(q.id)}
-                className="bg-emotion-happy text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-opacity-90 transition"
-              >
-                Train
-              </button>
-
-              {/* NEW: The Discard Button */}
-              <button
-                onClick={() => handleDelete(q.id)}
-                className="bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-opacity-90 transition"
-                title="Discard this junk query"
-              >
-                🗑️
-              </button>
+              <div className="flex gap-1.5 shrink-0 ml-auto">
+                <button
+                  onClick={() => handleTrain(q.id)}
+                  className="bg-sand-800 hover:bg-sand-900 text-white px-3.5 py-2 rounded-lg text-xs font-bold transition-colors shadow-xs active:scale-95"
+                >
+                  Compile
+                </button>
+                <button
+                  onClick={() => handleDelete(q.id)}
+                  className="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 p-2 rounded-lg text-xs font-bold transition-colors active:scale-95"
+                  title="Discard input parameter completely"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    className="w-4 h-4"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M8.75 1A2.75 2.75 0 0 0 6 3.75v.443c-.795.077-1.584.176-2.365.298a.75.75 0 1 0 .23 1.482l.149-.022.841 10.518A2.75 2.75 0 0 0 7.596 19h4.807a2.75 2.75 0 0 0 2.742-2.53l.841-10.52.149.023a.75.75 0 0 0 .23-1.482A41.03 41.03 0 0 0 14 4.193V3.75A2.75 2.75 0 0 0 11.25 1h-2.5ZM10 4c.84 0 1.673.025 2.5.075V3.75c0-.69-.56-1.25-1.25-1.25h-2.5c-.69 0-1.25.56-1.25 1.25v.325C8.327 4.025 9.16 4 10 4ZM8.58 7.72a.75.75 0 0 0-1.5.06l.3 7.5a.75.75 0 1 0 1.5-.06l-.3-7.5Zm4.34.06a.75.75 0 1 0-1.5-.06l-.3 7.5a.75.75 0 1 0 1.5.06l.3-7.5Z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
         ))}
       </div>
     );
+  };
+
+  const getEmptyOperationalLogsUi = () => {
+    return (
+      <div className="flex flex-col items-center justify-center h-full text-center p-6">
+        <span className="text-4xl sm:text-5xl">✨</span>
+        <h3 className="text-base font-bold text-sand-800 mt-3">
+          NLP Matrix Optimized
+        </h3>
+        <p className="text-xs text-sand-600 mt-1 max-w-xs">
+          Zero pending evaluation frames logged. Categorizer inference routing
+          operates at maximum operational capacity.
+        </p>
+      </div>
+    );
+  };
+
+  let panelContent;
+  if (loading) {
+    panelContent = (
+      <div className="flex flex-col items-center justify-center h-full gap-3">
+        <div className="w-8 h-8 border-4 border-sand-200 border-t-sand-800 rounded-full animate-spin" />
+        <p className="text-xs font-semibold text-sand-600">
+          Retrieving operational logs...
+        </p>
+      </div>
+    );
+  } else if (queries.length === 0) {
+    panelContent = getEmptyOperationalLogsUi();
+  } else {
+    panelContent = getOperationalLogsUi();
   }
 
   return (
-    <div className="absolute inset-0 bg-white/95 backdrop-blur-xl z-50 flex flex-col rounded-3xl p-6 overflow-y-auto shadow-2xl">
-      <div className="flex justify-between items-center mb-6 border-b border-sand-200 pb-4">
+    <div className="absolute inset-0 bg-white/95 backdrop-blur-xl z-50 flex flex-col rounded-3xl p-5 sm:p-6 overflow-hidden shadow-2xl animate-[fadeIn_0.25s_ease-out] border border-sand-200">
+      <div className="flex justify-between items-center mb-4 sm:mb-5 pb-4 border-b border-sand-200 shrink-0">
         <div>
-          <h2 className="text-2xl font-bold text-sand-800">
-            AI Training Center
+          <h2 className="text-lg sm:text-xl font-bold text-sand-900 tracking-tight">
+            Active NLP Pipeline Center
           </h2>
-          <p className="text-sm text-emotion-confused">
-            Map unknown queries to database intents.
+          <p className="text-xs text-sand-600 mt-0.5">
+            Map unclassified user string nodes directly back to core logic
+            triggers.
           </p>
         </div>
         <button
           onClick={onClose}
-          className="bg-sand-200 text-sand-800 px-4 py-2 rounded-full hover:bg-sand-300 transition"
+          className="bg-sand-100 text-sand-700 hover:bg-sand-800 hover:text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-sand-200 shrink-0 active:scale-95 shadow-sm"
         >
-          Close
+          Close Panel
         </button>
       </div>
 
-      {dashboardContent}
+      <div className="flex-grow overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-sand-300">
+        {panelContent}
+      </div>
     </div>
   );
 };
