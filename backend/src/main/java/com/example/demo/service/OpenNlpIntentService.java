@@ -65,7 +65,10 @@ public class OpenNlpIntentService {
     }
 
     public IntentResult detectIntent(String userInput) {
-        if (model == null) return new IntentResult("UNKNOWN", 0.0);
+        if (model == null) {
+            log.warn("NLP Matrix offline -> Forcing standard fallback logging sequence.");
+            return new IntentResult("UNKNOWN", 0.0);
+        }
 
         DocumentCategorizerME categorizer = new DocumentCategorizerME(model);
 
