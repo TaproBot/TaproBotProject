@@ -20,7 +20,7 @@ const BotAvatar = ({ emotion }) => {
         };
       default:
         return {
-          bg: "bg-sand-800 text-white shadow-sm hover:scale-105 transition-transform",
+          bg: "bg-sand-200 text-sand-800 text-white shadow-sm hover:scale-105 transition-transform",
           icon: "🤖",
         };
     }
