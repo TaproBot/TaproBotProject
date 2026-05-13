@@ -27,7 +27,7 @@ TaproBot isolates application logic across three dedicated layers to guarantee e
 
 ## 🗂️ Monorepo Repository Structure
 
-This repository is structured as a full-stack **monorepo**, containing the complete source code, configuration assets, and data persistence initialization files for **TaproBot AI**.
+This repository is structured as a full-stack **monorepo**, containing the complete source code, configuration assets, and data persistence initialization files for **TaproBot**.
 
 By maintaining all three operational tiers within a single version-controlled repository, the project guarantees absolute synchronization between frontend payload interfaces, backend parsing models, and underlying database schemata.
 
