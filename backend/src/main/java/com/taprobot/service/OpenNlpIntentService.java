@@ -1,6 +1,6 @@
-package com.example.demo.service;
+package com.taprobot.service;
 
-import com.example.demo.dto.IntentResult;
+import com.taprobot.dto.IntentResult;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import opennlp.tools.doccat.*;

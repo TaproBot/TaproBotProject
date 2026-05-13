@@ -1,6 +1,6 @@
-package com.example.demo.repository;
+package com.taprobot.repository;
 
-import com.example.demo.entity.UnrecognizedQuery;
+import com.taprobot.entity.UnrecognizedQuery;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

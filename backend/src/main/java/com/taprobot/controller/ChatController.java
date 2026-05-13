@@ -1,4 +1,4 @@
-package com.example.demo.controller;
+package com.taprobot.controller;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -7,9 +7,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.demo.dto.ChatRequest;
-import com.example.demo.dto.ChatResponse;
-import com.example.demo.service.ChatService;
+import com.taprobot.dto.ChatRequest;
+import com.taprobot.dto.ChatResponse;
+import com.taprobot.service.ChatService;
 
 import lombok.RequiredArgsConstructor;
 

@@ -1,6 +1,6 @@
-package com.example.demo.repository;
+package com.taprobot.repository;
 
-import com.example.demo.entity.Destination;
+import com.taprobot.entity.Destination;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

@@ -1,8 +1,8 @@
-package com.example.demo.controller;
+package com.taprobot.controller;
 
-import com.example.demo.dto.TrainRequest;
-import com.example.demo.entity.UnrecognizedQuery;
-import com.example.demo.service.AdminService;
+import com.taprobot.dto.TrainRequest;
+import com.taprobot.entity.UnrecognizedQuery;
+import com.taprobot.service.AdminService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

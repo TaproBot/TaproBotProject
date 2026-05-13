@@ -1,14 +1,14 @@
-package com.example.demo.service;
+package com.taprobot.service;
 
-import com.example.demo.dto.ChatResponse;
-import com.example.demo.dto.DestinationResponsePayload;
-import com.example.demo.dto.IntentResult;
-import com.example.demo.entity.Destination;
-import com.example.demo.entity.KnowledgeBase;
-import com.example.demo.entity.UnrecognizedQuery;
-import com.example.demo.repository.DestinationRepository;
-import com.example.demo.repository.KnowledgeBaseRepository;
-import com.example.demo.repository.UnrecognizedQueryRepository;
+import com.taprobot.dto.ChatResponse;
+import com.taprobot.dto.DestinationResponsePayload;
+import com.taprobot.dto.IntentResult;
+import com.taprobot.entity.Destination;
+import com.taprobot.entity.KnowledgeBase;
+import com.taprobot.entity.UnrecognizedQuery;
+import com.taprobot.repository.DestinationRepository;
+import com.taprobot.repository.KnowledgeBaseRepository;
+import com.taprobot.repository.UnrecognizedQueryRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

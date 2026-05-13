@@ -1,18 +1,17 @@
-package com.example.demo.entity;
+package com.taprobot.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "travel_packages")
+@Table(name = "travel_advisories")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class TravelPackage {
+public class TravelAdvisory {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,16 +22,14 @@ public class TravelPackage {
     @JoinColumn(name = "destination_id", nullable = false)
     private Destination destination;
 
-    @Column(nullable = false)
-    private String title;
+    @Column(nullable = false, length = 50)
+    private String category; // 'CULTURAL', 'SCAM', 'WEATHER', 'TRANSIT'
 
-    @Column(columnDefinition = "TEXT")
-    private String description;
+    @Column(name = "advisory_text", nullable = false, columnDefinition = "TEXT")
+    private String advisoryText;
 
-    private BigDecimal price;
-
-    @Column(name = "duration_days")
-    private Integer durationDays;
+    @Column(name = "severity_level", length = 50)
+    private String severityLevel; // 'INFO', 'WARNING', 'CRITICAL'
 
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
