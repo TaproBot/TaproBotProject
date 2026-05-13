@@ -25,6 +25,41 @@ TaproBot isolates application logic across three dedicated layers to guarantee e
 
 ---
 
+## 🗂️ Monorepo Repository Structure
+
+This repository is structured as a full-stack **monorepo**, containing the complete source code, configuration assets, and data persistence initialization files for **TaproBot AI**.
+
+By maintaining all three operational tiers within a single version-controlled repository, the project guarantees absolute synchronization between frontend payload interfaces, backend parsing models, and underlying database schemata.
+
+```text
+taprobot-ai/
+├── frontend/                 # Tier 1: Presentation Layer
+│   ├── src/
+│   │   ├── components/       # UI Chat Bubbles, Bot Avatar states, Admin HITL modal
+│   │   ├── App.jsx           # Core messaging loop and dynamic state management
+│   │   └── main.jsx
+│   ├── package.json          # React + Vite dependencies and build scripts
+│   └── tailwind.config.js    # Custom emotion styling matrices
+│
+├── backend/                  # Tier 2: Application Logic & AI Layer
+│   ├── src/main/java/.../
+│   │   ├── controller/       # API endpoints (/api/chat, /api/admin/*)
+│   │   ├── service/          # Transactional processing and OpenNLP Categorizer engine
+│   │   ├── entity/           # Fully mapped JPA entities with lazy fetch optimizations
+│   │   ├── repository/       # Indexed native JPA querying boundaries
+│   │   └── dto/              # Unified compound transfer payloads
+│   ├── src/main/resources/
+│   │   ├── application.properties # Database routing and ORM boundaries
+│   │   └── intents.train     # Baseline token corpus for OpenNLP compilation
+│   └── pom.xml               # Maven framework dependencies
+│
+└── database/                 # Tier 3: Data Persistence Layer
+    └── init.sql              # Normalized schema generation and seed script
+
+```
+
+---
+
 ## 🚀 Local Development Setup
 
 ### 1. Prerequisites
