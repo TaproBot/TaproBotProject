@@ -1,6 +1,8 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
 
+const apiUrl = import.meta.env.VITE_BACKEND_BASE_URL; // backend URL
+
 const AdminPanel = ({ onClose }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [passcode, setPasscode] = useState("");
@@ -25,8 +27,8 @@ const AdminPanel = ({ onClose }) => {
     setLoading(true);
     try {
       const [queriesRes, intentsRes] = await Promise.all([
-        fetch("http://localhost:8080/api/admin/unrecognized"),
-        fetch("http://localhost:8080/api/admin/intents"),
+        fetch(`${apiUrl}/admin/unrecognized`),
+        fetch(`${apiUrl}/admin/intents`),
       ]);
 
       const queriesData = await queriesRes.json();
@@ -49,7 +51,7 @@ const AdminPanel = ({ onClose }) => {
       return;
 
     try {
-      await fetch(`http://localhost:8080/api/admin/unrecognized/${id}`, {
+      await fetch(`${apiUrl}/admin/unrecognized/${id}`, {
         method: "DELETE",
       });
       setQueries(queries.filter((q) => q.id !== id));
@@ -64,7 +66,7 @@ const AdminPanel = ({ onClose }) => {
       return alert("Please select an intent from the dropdown.");
 
     try {
-      const response = await fetch("http://localhost:8080/api/admin/train", {
+      const response = await fetch(`${apiUrl}/admin/train`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ queryId: id, intentKeyword: intentKeyword }),
