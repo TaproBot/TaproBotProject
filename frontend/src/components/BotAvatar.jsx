@@ -1,38 +1,38 @@
-import React from "react";
 import PropTypes from "prop-types";
 
 const BotAvatar = ({ emotion }) => {
-  const getAvatarStyles = () => {
+  const getAvatarConfig = () => {
     switch (emotion) {
       case "happy":
-        return "bg-emotion-happy text-white scale-105";
+        return {
+          bg: "bg-emotion-happy text-white scale-105 shadow-md shadow-emotion-happy/30",
+          icon: "✨",
+        };
       case "confused":
-        return "bg-emotion-confused text-white animate-gentleShake";
+        return {
+          bg: "bg-emotion-confused text-white animate-gentleShake shadow-sm",
+          icon: "👀",
+        };
       case "thinking":
-        return "bg-emotion-thinking text-white animate-pulse";
+        return {
+          bg: "bg-emotion-thinking text-white animate-pulse shadow-sm",
+          icon: "⏳",
+        };
       default:
-        return "bg-sand-200 text-sand-800";
+        return {
+          bg: "bg-sand-800 text-white shadow-sm hover:scale-105 transition-transform",
+          icon: "🤖",
+        };
     }
   };
 
-  const getIcon = () => {
-    switch (emotion) {
-      case "happy":
-        return "😊";
-      case "confused":
-        return "🤔";
-      case "thinking":
-        return "⏳";
-      default:
-        return "🤖";
-    }
-  };
+  const config = getAvatarConfig();
 
   return (
     <div
-      className={`w-12 h-12 rounded-full flex justify-center items-center text-2xl shadow-sm transition-all duration-500 ease-out ${getAvatarStyles()}`}
+      className={`w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex justify-center items-center text-lg sm:text-xl transition-all duration-300 ease-out select-none shrink-0 border border-white/20 ${config.bg}`}
     >
-      {getIcon()}
+      {config.icon}
     </div>
   );
 };
