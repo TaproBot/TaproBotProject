@@ -5,6 +5,13 @@ import AdminPanel from "./components/AdminPanel";
 
 const apiUrl = import.meta.env.VITE_BACKEND_BASE_URL;
 
+/**
+ * Root Application Component for TaproBot.
+ * Orchestrates the primary conversational interface, handles asynchronous network boundaries
+ * for NLP inference, and manages dynamic visual state updates mapping to bot emotions.
+ * * @component
+ * @returns {JSX.Element} The rendered main chat application UI.
+ */
 function App() {
   const [showAdmin, setShowAdmin] = useState(false);
   const [inputValue, setInputValue] = useState("");
@@ -12,7 +19,11 @@ function App() {
   const [isTyping, setIsTyping] = useState(false);
   const chatHistoryRef = useRef(null);
 
-  // Initialize state securely from localStorage
+  /**
+   * Initializes the conversational state securely from the browser's localStorage.
+   * Provides a fallback greeting if no historical session data exists.
+   * * @type {[Array<Object>, Function]}
+   */
   const [messages, setMessages] = useState(() => {
     const savedChat = localStorage.getItem("taprobot_history");
     if (savedChat) {
@@ -32,7 +43,10 @@ function App() {
     ];
   });
 
-  // Synchronize history persists and manage auto-scrolling cleanly
+  /**
+   * Side-Effect: Synchronizes internal conversational arrays securely to client browser storage.
+   * Triggers autonomous viewport scrolling lifecycles whenever message nodes or emotional states update.
+   */
   useEffect(() => {
     localStorage.setItem("taprobot_history", JSON.stringify(messages));
     if (chatHistoryRef.current) {
@@ -43,6 +57,12 @@ function App() {
     }
   }, [messages, botEmotion]);
 
+  /**
+   * Intercepts the form submission, validates input, and delegates the raw string
+   * to the Spring Boot REST API for OpenNLP classification and relational database querying.
+   * * @async
+   * @param {Event} e - The DOM synthetic event triggered by the form submission.
+   */
   const handleSendMessage = async (e) => {
     e.preventDefault();
     if (!inputValue.trim() || isTyping) return;
@@ -105,6 +125,10 @@ function App() {
     }
   };
 
+  /**
+   * Computes the dynamic Tailwind CSS shadow classes based on the current emotional state of the bot.
+   * * @returns {string} The computed Tailwind shadow utility class.
+   */
   const getShadowColor = () => {
     if (botEmotion === "happy") return "shadow-emotion-happy/20";
     if (botEmotion === "confused") return "shadow-emotion-confused/25";
