@@ -5,6 +5,10 @@ import lombok.*;
 
 import java.time.LocalDateTime;
 
+/**
+ * Persistence entity housing location-independent static FAQs, regulatory rules, and core conversational elements.
+ * Targeted directly by OpenNLP categorization keywords.
+ */
 @Entity
 @Table(name = "knowledge_base")
 @Data
