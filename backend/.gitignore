@@ -34,3 +34,6 @@ build/
 
 ### Environments ###
 src/main/resources/.env
+
+### intents.train ###
+intents.train

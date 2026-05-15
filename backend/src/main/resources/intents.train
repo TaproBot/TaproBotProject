@@ -1,18 +1,503 @@
-greeting hello there
-greeting hi how are you
-book_train I need a train ticket to Kandy
-book_train book a railway pass for Ella
-tuktuk_advice how do i avoid tuk tuk scams
-tuktuk_advice meters in three wheelers
-kandy what are the packages for kandy
-kandy i want to visit the temple of the tooth
-greeting hi
-train_availability book a railway pass for ella
-abc hi
-greeting sigiriya
-visa_requirements i need a train ticket to kandy
-galle galle
-kandy kandy
-greeting hi
-greeting hi
-greeting hello
+greeting_base hello taprobot
+greeting_base hi start planning my trip
+greeting_base good morning help me plan my holiday
+greeting_informal hey there travel assistant
+greeting_informal yo ready to explore sri lanka
+greeting_informal hi bot what can you do
+greeting_farewell bye thank you for the help
+greeting_farewell goodbye have a good day
+greeting_farewell thanks taprobot see you later
+visa_requirements do i need a visa for sri lanka
+visa_requirements how to get an eta authorization
+visa_requirements what are the entry visa requirements
+visa_requirements mandatory entry approval documents needed
+visa_extension how can i extend my tourist visa
+visa_extension staying longer than 30 days visa renewal
+visa_extension where to apply for a visa extension
+visa_cost how much does the eta visa cost
+visa_cost what is the price for tourist visa entry
+visa_cost visa application fees for international tourists
+eta_official_link what is the official government website for eta
+eta_official_link give me the legitimate visa link
+eta_official_link official portal to apply for sri lankan visa
+eta_official_link secure eta portal address safely
+passport_validity how long must my passport be valid
+passport_validity passport expiration rules for entry
+passport_validity minimum blank pages and passport validity needed
+customs_alcohol_allowance how much alcohol can i bring duty free
+customs_alcohol_allowance duty free liquor allowance limit
+customs_alcohol_allowance bottles of wine allowed through customs
+customs_gift_allowance maximum value for duty free gifts
+customs_gift_allowance bringing personal items and souvenirs customs
+customs_gift_allowance duty free allowance for cosmetics and gifts
+customs_currency_limit how much cash can i carry into the country
+customs_currency_limit declaring foreign currency at airport customs
+customs_currency_limit maximum usd limit without declaration
+prohibited_items what items are banned from entering sri lanka
+prohibited_items illegal items customs confiscation
+prohibited_items narcotics and banned materials at customs
+drone_laws can i fly a drone in sri lanka
+drone_laws drone registration process caasl approval
+drone_laws taking aerial photos drone rules
+drone_laws registering aerial video equipment legally
+emergency_police what number to call for local police
+emergency_police dial police emergency hotline
+emergency_police immediate civil law enforcement contact
+emergency_ambulance how to call an ambulance for medical emergency
+emergency_ambulance suwa seriya free ambulance phone number
+emergency_ambulance urgent medical evacuation contact
+emergency_tourist_police reporting harassment or tourist scams hotline
+emergency_tourist_police contact tourist police dedicated line
+emergency_tourist_police stolen wallet report to tourist police
+emergency_fire fire and rescue emergency number
+emergency_fire building fire contact hotline
+emergency_fire dial emergency services for fire
+disaster_management severe weather flooding or landslide helpline
+disaster_management disaster management centre contact hotline
+disaster_management reporting monsoon flood emergencies
+vaccination_yellow_fever yellow fever certificate rules
+vaccination_yellow_fever mandatory vaccines arriving from endemic areas
+vaccination_yellow_fever do i need yellow fever vaccination
+vaccination_general recommended travel vaccines for sri lanka
+vaccination_general routine immunization checks before traveling
+vaccination_general typhoid and tetanus shots recommended
+disease_dengue how to prevent dengue fever mosquito bites
+disease_dengue is dengue common risk mitigation
+disease_dengue mosquito repellents and vector nets advice
+disease_dengue applying skin protection against tropical bugs
+disease_malaria is there malaria risk in sri lanka
+disease_malaria taking malaria pills prophylactics needed
+disease_malaria certified malaria free guidance
+water_safety is tap water safe to drink
+water_safety drinking sealed bottled water guidelines
+water_safety avoiding ice in street drinks safe hydration
+water_safety safe municipal ingestion rules
+food_safety eating street food safely stomach advice
+food_safety is kottu roti safe to eat at local stalls
+food_safety preventing travelers diarrhea food tips
+currency_local what is the official currency of sri lanka
+currency_local sri lankan rupee exchange mechanics
+currency_local closed currency restrictions lkr
+currency_exchange where is the best place to exchange money
+currency_exchange currency exchange rates airport vs banks
+currency_exchange avoiding street money changers fake notes
+currency_exchange converting usd notes securely
+atm_availability are there atms available for international cards
+atm_availability withdrawing cash using visa or mastercard
+atm_availability commercial bank and hnb atm card compatibility
+card_payments can i pay with credit card everywhere
+card_payments cash vs card accepted at homestays and tuk tuks
+card_payments electronic payments availability in rural areas
+transport_train_booking how to reserve train tickets online
+transport_train_booking official railway booking portal advance reservation
+transport_train_booking securing reserved seats before they sell out
+transport_train_booking railway pass allocations timing
+transport_train_kandy_ella scenic train ride from kandy to ella tickets
+transport_train_kandy_ella buying unreserved tickets day of travel
+transport_train_kandy_ella observation car access on the ella train
+transport_buses_public how to use local red ctb buses
+transport_buses_public public bus transit cost and experience
+transport_buses_public getting around using standard blue private buses
+transport_buses_ac long distance air conditioned mini buses
+transport_buses_ac taking express highway buses to galle
+transport_buses_ac comfortable bus options travel timing
+transport_tuk_tuk_meter insisting on the meter in colombo tuk tuks
+transport_tuk_tuk_meter negotiating tuk tuk fare outside the capital
+transport_tuk_tuk_meter avoiding unmetered pricing exploitation
+transport_ride_hailing using pickme or uber apps for transport
+transport_ride_hailing downloading local ride hailing software
+transport_ride_hailing ordering a transparently priced car or cab
+transport_airport_taxi booking an official airport transfer cab
+transport_airport_taxi fixed rate taxi from colombo airport terminal
+transport_airport_taxi prepaying cab fare at the arrival counter
+driving_laws rules for renting a car or scooter driving permit
+driving_laws international driving permit aac validation stamp
+driving_laws driving on the left traffic regulations
+scam_spice_gardens avoiding high pressure spice garden sales
+scam_spice_gardens free herbal tours tourist trap warnings
+scam_spice_gardens overpriced ayurvedic creams scam advice
+scam_gem_stones purchasing certified gemstones safely
+scam_gem_stones fake sapphires sold by street touts
+scam_gem_stones demanding official gemological certificates
+scam_stilt_fishermen paying stilt fishermen for photos extortion
+scam_stilt_fishermen agreeing on photography fees beforehand
+scam_stilt_fishermen traditional stilt fishing photo scams
+scam_fake_guides identifying official tourist board guides
+scam_fake_guides unauthorized local guides at ancient sites
+scam_fake_guides checking official guide id badges
+scam_temple_donations aggressive demands for temple donations
+scam_temple_donations mandatory cash donation scams
+scam_temple_donations handling donation requests politely
+scam_train_tickets purchasing rail tickets from station touts scam
+scam_train_tickets buying exclusively from official ticketing counters
+scam_train_tickets counterfeit ticket sales at railway stations
+culture_dress_code_temples what to wear inside buddhist temples
+culture_dress_code_temples covering shoulders and knees temple attire
+culture_dress_code_temples removing shoes and hats before sacred entry
+culture_dress_code_temples appropriate knee covering instructions
+culture_buddha_tattoos displaying buddha tattoos deportation risk
+culture_buddha_tattoos covering religious tattoos strictly
+culture_buddha_tattoos visual depictions of lord buddha laws
+culture_photography_buddha turning back to buddha statue photos
+culture_photography_buddha respectful photography etiquette at monuments
+culture_photography_buddha taking selfies with religious statues rules
+culture_public_affection holding hands or public affection norms
+culture_public_affection kissing in public conservative culture
+culture_public_affection romantic behavior etiquette in sri lanka
+culture_greeting traditional sinhala greeting ayubowan
+culture_greeting placing palms together greeting etiquette
+culture_greeting how to say hello politely
+culture_right_hand using right hand for eating and paying
+culture_right_hand left hand hygiene taboos
+culture_right_hand cultural etiquette handling money
+weather_monsoon_south_west yala monsoon season heavy rains
+weather_monsoon_south_west south west coastal weather patterns
+weather_monsoon_south_west monsoon impact from may to september
+weather_monsoon_north_east maha monsoon hits east and north coasts
+weather_monsoon_north_east winter rains from december to february
+weather_monsoon_north_east off season weather conditions
+weather_best_time_south best months to visit southern beaches
+weather_best_time_south sunny weather in galle and mirissa
+weather_best_time_south ideal winter season for south coast
+weather_best_time_east when to visit trincomalee and arugam bay
+weather_best_time_east calm waters on the east coast summer
+weather_best_time_east optimal season for eastern shore exploration
+weather_hill_country temperature drops in nuwara eliya and ella
+weather_hill_country packing warm clothing for the mountains
+weather_hill_country cold nighttime weather in central highlands
+sim_card_airport purchasing a local sim card at colombo airport
+sim_card_airport dialog or mobitel connection counters
+sim_card_airport registering data sim using foreign passport
+sim_card_data mobile data costs and 4g network coverage
+sim_card_data best network provider for robust island coverage
+sim_card_data internet packages on local sim networks
+internet_wifi availability of high speed wifi in hotels
+internet_wifi internet connection reliability in remote towns
+internet_wifi accessing wireless broadband networks
+wildlife_elephant_safari best national park to see wild elephants
+wildlife_elephant_safari minneriya elephant gathering seasonality
+wildlife_elephant_safari booking udawalawe jeep safari tours
+wildlife_leopard_safari tracking leopards in yala or wilpattu
+wildlife_leopard_safari best chances to spot apex predators
+wildlife_leopard_safari early morning big cat safari drives
+wildlife_whale_watching booking blue whale watching charters
+wildlife_whale_watching mirissa boat excursions marine life
+wildlife_whale_watching optimal whale tracking season east vs south
+wildlife_turtle_hatcheries visiting ethical sea turtle hatcheries
+wildlife_turtle_hatcheries rekawa turtle conservation project entry
+wildlife_turtle_hatcheries avoiding unverified concrete tank setups
+wildlife_stray_dogs stray dogs on the beach rabies advice
+wildlife_stray_dogs avoiding animal bites medical mitigation
+wildlife_stray_dogs handling street packs safety guidance
+accommodation_types budget hostels vs luxury boutique resorts
+accommodation_types eco lodges and local homestay choices
+accommodation_types what types of lodging exist across the island
+accommodation_booking booking rooms via agoda or booking com
+accommodation_booking using apps to reserve guesthouses online
+accommodation_booking securing holiday accommodation safely
+food_vegan_vegetarian finding plant based dishes and rice and curry
+food_vegan_vegetarian vegetarian food availability local dhal
+food_vegan_vegetarian vegan options at standard dining venues
+food_kottu_roti what is traditional chopped kottu roti
+food_kottu_roti spicy street flatbread stir fry ingredients
+food_kottu_roti sampling popular nighttime culinary specialties
+food_hoppers traditional fermented bowl shaped pancakes appa
+food_hoppers eating egg hoppers with spicy sambol breakfast
+food_hoppers crispy rice flour culinary staples
+food_spiciness ordering less spicy meals low chili request
+food_spiciness traditional culinary heat level guidelines
+food_spiciness handling intensely spiced curry preparations
+alcohol_laws purchasing alcohol on sacred full moon poya days
+alcohol_laws retail liquor sale restrictions holidays
+alcohol_laws public consumption rules licensed establishments
+shopping_tea buying authentic ceylon tea souvenirs
+shopping_tea estate factory shops vs specialized tea boutiques
+shopping_tea best place to purchase premium loose leaf varieties
+shopping_bargaining price negotiation etiquette at street markets
+shopping_bargaining bargaining for souvenir items in pettah
+shopping_bargaining fixed pricing boundaries supermarkets vs stalls
+lgbqt_travel safety guidance for lgbtq travelers in sri lanka
+lgbqt_travel sharing accommodation options discretion advice
+lgbqt_travel legal boundaries and cultural norms overview
+female_solo_travel safety tips for solo women travelers
+female_solo_travel navigating transit corridors alone security
+female_solo_travel appropriate clothing advice preventing unwanted attention
+family_travel_kids traveling with young children infant logistics
+family_travel_kids finding baby food and diapers locally
+family_travel_kids child car seat availability family itineraries
+power_plugs what voltage and electrical outlets are used
+power_plugs type d round pin vs square pin adapters
+power_plugs packing universal mains power plug converters
+tipping_culture standard service charge vs leaving extra tip
+tipping_culture daily compensation expectations for private drivers
+tipping_culture tipping baggage handlers and hospitality staff
+laundry_services finding affordable overnight washing facilities
+laundry_services hotel vs outside laundromat options pricing
+laundry_services getting dirty clothing cleaned efficiently
+packing_essentials essential items list packing preparation
+packing_essentials bringing insect repellent sunscreen and umbrellas
+packing_essentials lightweight clothing advice tropical climates
+surf_season_west best surfing months for the south west coast
+surf_season_west hitting breaks in weligama and midigama
+surf_season_west winter surf wave mechanics optimization
+surf_season_east surfing point breaks at arugam bay summer
+surf_season_east optimal conditions for the eastern coastline
+surf_season_east peak wind and swell patterns arugam bay
+hiking_adams_peak traditional pilgrimage season dates nocturnal climb
+hiking_adams_peak climbing illuminated stairs to the peak
+hiking_adams_peak timing sunrise ascent navigation rules
+hiking_knuckles required licensed trekking guides cloud forests
+hiking_knuckles exploring remote mountain ranges trail access
+hiking_knuckles off grid trekking options central highlands
+scuba_diving_locations certified diving sites offshore shipwrecks
+scuba_diving_locations exploring coral gardens trincomalee diving
+scuba_diving_locations top underwater marine environments
+yoga_and_ayurveda booking holistic wellness retreats
+yoga_and_ayurveda specialized yoga camps and ayurvedic centers
+yoga_and_ayurveda therapeutic treatment packages south coast
+language_sinhala_basics basic common sinhala phrases and translations
+language_sinhala_basics saying thank you and please natively
+language_sinhala_basics elementary language communication tools
+language_tamil_basics common tamil terminology spoken in the north
+language_tamil_basics translating basic greetings simple interactions
+language_tamil_basics linguistic guidance eastern regions
+post_office_mail sending postal mail and postcards internationally
+post_office_mail mailing items from historic post offices
+post_office_mail reliable package shipping logistics
+health_hospitals accessing private urgent medical facilities colombo
+health_hospitals locating rural healthcare clinics insurance coverage
+health_hospitals emergency care choices medical treatments
+photography_drones flying near military bases strict regulations
+photography_drones caasl permits unauthorized aerial footage
+photography_drones legal penalties bypassing airspace restrictions
+photography_locals asking basic courtesy before taking portrait shots
+photography_locals photographing working tea pluckers or fishermen
+photography_locals respectful documentation behaviors
+local_events_perahera attending the historic esala perahera festival
+local_events_perahera securing advance lodging during kandy celebrations
+local_events_perahera grand elephant and dance cultural display
+local_events_poya business operation schedules during full moon days
+local_events_poya alcohol sales and bank closures poya holidays
+local_events_poya monthly sacred buddhist calendar dates
+local_events_new_year april sinhala and tamil new year transitions
+local_events_new_year national public transport congestion holidays
+local_events_new_year seasonal shop closures travel timing
+budget_backpacker daily living expenses low budget travelers
+budget_backpacker utilizing inexpensive hostels and public transit
+budget_backpacker traveling cost effectively under forty dollars
+budget_mid_range standard holiday budget allocation guidelines
+budget_mid_range comfortable private lodging and casual ride hailing
+budget_mid_range balancing pricing parameters value trips
+budget_luxury high end private chauffeur driven itineraries
+budget_luxury premium colonial resorts daily spending estimates
+budget_luxury luxury tour activity pricing limits
+app_recommendations recommended software facilitating mobility
+app_recommendations accessing maps offline navigation tools
+app_recommendations smartphone applications travel comfort
+smoking_laws regulations regarding tobacco use inside public spaces
+smoking_laws vaping import bans customs checkpoints
+smoking_laws electronic cigarette possession strict rules
+clothing_shoes ideal lightweight footwear recommendations
+clothing_shoes removing slip on sandals frequently convenience
+clothing_shoes comfortable walking attire guidelines
+clothing_beachwear appropriate attire outside beach resorts
+clothing_beachwear wearing conservative clothing walking through local villages
+clothing_beachwear respectful dress codes public areas
+taxis_airport_transfer fast highway connections colombo express taxi
+taxis_airport_transfer direct transfer pricing airport arrivals
+taxis_airport_transfer booking a dependable terminal pickup
+travel_distance_times real world routing durations vs digital etas
+travel_distance_times travel timing constraints on local secondary roads
+travel_distance_times planning adequate driving speed buffers
+train_first_class air conditioned rail car characteristics
+train_first_class closed window setups photography access
+train_first_class picking premium compartment tiers
+train_observation_car booking panoramic rear carriage train seats
+train_observation_car hill country rail journeys scenic views
+train_observation_car observation class ticketing logistics
+bicycles_rentals renting push bikes around archaeological sites
+bicycles_rentals exploring ancient flat cities efficiently
+bicycles_rentals green zero emission cycling options
+motorcycle_rentals hiring rental scooters daily pricing
+motorcycle_rentals helmet usage enforcement traffic stops
+motorcycle_rentals exploring roads freely self drive
+history_ceylon colonial origins behind historical naming conventions
+history_ceylon transition from ceylon to modern identity
+history_ceylon background behind famous global tea branding
+history_civil_war absolute security status across post war zones
+history_civil_war navigating regional military checkpoints safely
+history_civil_war background historical stability reconciliation
+sri_lankan_airlines national aviation carrier direct flight schedules
+sri_lankan_airlines transit routes servicing international airports
+sri_lankan_airlines flying natively via local passenger jets
+gem_shopping_ratnapura organizing excursions exploring raw gem pits
+gem_shopping_ratnapura authentic traditional mine shafts sapphires
+gem_shopping_ratnapura visiting source locations gemological industry
+ayurveda_treatments authentic diagnostic massage herbal therapies
+ayurveda_treatments finding certified holistic clinics vs casual spas
+ayurveda_treatments health focused treatment logic
+visa_on_arrival pre arrival digital processing requirements airport
+visa_on_arrival online applications vs immediate processing queue
+visa_on_arrival regulatory preference prior authorization
+tourist_police_locations dedicated enforcement stations major cities
+tourist_police_locations finding help centers across travel hubs
+tourist_police_locations regional tourist assistance stations
+wildlife_snakes indigenous snake populations safety mitigation
+wildlife_snakes avoiding encounters in rural jungle pathways
+wildlife_snakes carrying lighting at night snake prevention
+customs_antiques legal restrictions exporting historical artifacts
+customs_antiques obtaining permissions shipping items abroad
+customs_antiques heritage preservation laws fines
+beach_dogs behaviors of local canine beach communities
+beach_dogs feeding stray populations safely ngos
+beach_dogs mitigating territorial pack risks night
+sigiriya tell me about tours and packages to sigiriya
+sigiriya explore the ancient rock fortress activities
+sigiriya what activities do you have in sigiriya
+kandy show me travel options for kandy
+kandy visit the sacred temple relic package
+kandy activities available around kandy city
+nuwara explore tea estates in nuwara eliya
+nuwara packages available for nuwara eliya tours
+nuwara trekking and sightseeing in nuwara eliya
+ella hiking packages to ella rock
+ella view nine arch bridge tours ella
+ella what excursions are offered in ella
+yala book a private wildlife safari in yala
+yala yala national park game drive packages
+yala explore leopard safaris inside yala
+galle heritage walking tours in galle fort
+galle activities and cycling packages galle
+galle what to do along the coast of galle
+mirissa whale watching boat charters mirissa
+mirissa snorkeling packages with turtles mirissa
+mirissa coastal activities in mirissa bay
+anuradhapura cycling tours across ancient ruins anuradhapura
+anuradhapura explore sacred stupas packages anuradhapura
+anuradhapura sightseeing itineraries for anuradhapura
+polonnaruwa archaeological cycle routes polonnaruwa
+polonnaruwa tour medieval capital ruins polonnaruwa
+polonnaruwa boat rides and masterclasses polonnaruwa
+dambulla cave temple ascent packages dambulla
+dambulla explore ancient caverns dambulla
+dambulla what tours do you have in dambulla
+udawalawe elephant safari options udawalawe
+udawalawe wildlife game drives packages udawalawe
+udawalawe visit elephant transit home udawalawe
+jaffna heritage tours exploring northern jaffna
+jaffna visit nallur temple and library jaffna
+jaffna packages to delft island from jaffna
+trincomalee snorkeling at pigeon island trincomalee
+trincomalee deep sea fishing packages trincomalee
+trincomalee explore fort frederick trincomalee
+arugam surfing lessons for beginners arugam bay
+arugam bird safaris and kayaking arugam bay
+arugam packages available in eastern arugam bay
+bentota river boat safaris bentota
+bentota water sports packages lagoon bentota
+bentota explore landscape gardens bentota
+horton ecology walks through horton plains
+horton trekking expeditions horton plains packages
+horton tracking deer and waterfalls horton plains
+colombo city highlight tuk tuk tours colombo
+colombo street food tasting walks colombo
+colombo museum and historical packages colombo
+negombo fish market morning tours negombo
+negombo boat rides across muthurajawela marsh negombo
+negombo cycling along the canal negombo
+minneriya elephant gathering safaris minneriya
+minneriya primate observation walks minneriya
+minneriya night drive expeditions minneriya
+wilpattu leopard tracking drives wilpattu
+wilpattu full day safaris inside wilpattu
+wilpattu ancient ruins tours wilpattu
+sinharaja deep rainforest trekking packages sinharaja
+sinharaja night jungle walks sinharaja
+sinharaja guided hikes identifying endemic flora sinharaja
+hikkaduwa surfing masterclass packages hikkaduwa
+hikkaduwa coral reef glass bottom boat hikkaduwa
+hikkaduwa visit the tsunami museum hikkaduwa
+pasikudah shallow water snorkeling pasikudah
+pasikudah catamaran sailing options pasikudah
+pasikudah lagoon kayaking packages pasikudah
+kalpitiya kite surfing lessons kalpitiya
+kalpitiya dolphin watching boat expeditions kalpitiya
+kalpitiya scuba diving trips bar reef kalpitiya
+unawatuna jungle beach trekking unawatuna
+unawatuna scuba diving discovery packages unawatuna
+unawatuna traditional cooking classes unawatuna
+tangalle night turtle watching rekawa tangalle
+tangalle rock temple climbs tangalle
+tangalle silent beach relaxation packages tangalle
+weligama surf camp intensive packages weligama
+weligama snake farm conservation visits weligama
+weligama stilt fisherman photography weligama
+nilaveli beach resort day passes nilaveli
+nilaveli scuba diving certification courses nilaveli
+nilaveli advanced snorkeling trips nilaveli
+adam's midnight pilgrimage climbs adam's peak
+adam's tea estate treks around adam's peak
+adam's ecology tours wilderness sanctuary adam's peak
+kitulgala white water rafting packages kitulgala
+kitulgala canyoning and waterfall abseiling kitulgala
+kitulgala prehistoric cave exploration kitulgala
+knuckles trekking itineraries knuckles range
+knuckles mountain safari viewpoints knuckles
+knuckles isolated village expeditions knuckles
+pidurangala sunset rock climbs pidurangala
+pidurangala cave temple tours pidurangala
+pidurangala morning birding walks pidurangala
+matale spice garden interactive tours matale
+matale rock cave temple historical visits matale
+matale hindu temple exploration packages matale
+belihuloya river bathing and picnic options belihuloya
+belihuloya tall waterfall trekking belihuloya
+belihuloya reservoir cycling tours belihuloya
+habarana elephant safaris and rides habarana
+habarana bullock cart village tours habarana
+habarana eco park game drives habarana
+diyaluma upper pools hiking tours diyaluma
+diyaluma rubber plantation walks diyaluma
+diyaluma extreme rappelling adventures diyaluma falls
+kudumbigala monastery forest trekking kudumbigala
+kudumbigala coastal village walks kudumbigala
+kudumbigala rock bouldering packages kudumbigala
+galkadawala sustainable living tours galkadawala
+galkadawala dry zone bird tracking galkadawala
+galkadawala traditional clay pottery class galkadawala
+beruwala lighthouse boat excursions beruwala
+beruwala historic mosque tours beruwala
+beruwala deep sea fishing charters beruwala
+nalanda stone temple architectural analysis nalanda
+nalanda reservoir picnic excursions nalanda
+nalanda spice and herbal walks nalanda
+tissamaharama stupa pilgrimage tours tissamaharama
+tissamaharama sunset lake cruises tissamaharama
+tissamaharama village cycling packages tissamaharama
+bundala wetland bird safaris bundala
+bundala salt pan ecology walks bundala
+bundala marine turtle observation bundala
+ratnapura traditional gem mine shaft descents ratnapura
+ratnapura maha saman devalaya visits ratnapura
+ratnapura leaf shaped waterfall trekking ratnapura
+ahangama intermediate surf coaching ahangama
+ahangama white tea estate tours ahangama
+ahangama holistic yoga retreats ahangama
+dikwella marine blowhole viewing excursions dikwella
+dikwella seated buddha temple visits dikwella
+dikwella horseshoe bay surfing packages dikwella
+hambantota dry zone botanical gardens hambantota
+hambantota artisan village cultural tours hambantota
+hambantota coastal fishing participation hambantota
+kalkudah shallow bay swimming options kalkudah
+kalkudah reef snorkeling packages kalkudah
+kalkudah evening beach bonfire dinners kalkudah
+mannar baobab tree and fort tours mannar
+mannar sand dune driving adventures mannar
+mannar flamingo bird tracking mannar
+delft wild pony jeep tours delft island
+delft colonial hospital ruins walks delft
+delft geological footprint legend tours delft
+mihintale full moon poya ceremonies mihintale
+mihintale brick stupa deep dive mihintale
+mihintale hospital monastic ruins walks mihintale
