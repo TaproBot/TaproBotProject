@@ -5,6 +5,10 @@ import lombok.*;
 
 import java.time.LocalDateTime;
 
+/**
+ * Persistence entity dedicated to the Active Machine Learning Feedback Loop.
+ * Stores unclassified utterances that dropped below the OpenNLP execution threshold for administrative review.
+ */
 @Entity
 @Table(name = "unrecognized_queries")
 @Data

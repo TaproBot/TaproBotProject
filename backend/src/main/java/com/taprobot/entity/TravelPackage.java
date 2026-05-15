@@ -6,6 +6,10 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * Persistence entity detailing transactional booking packages and activities.
+ * Relies on a Many-To-One Foreign Key relationship pointing back to the core Destination.
+ */
 @Entity
 @Table(name = "travel_packages")
 @Data

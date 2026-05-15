@@ -5,6 +5,10 @@ import lombok.*;
 
 import java.time.LocalDateTime;
 
+/**
+ * Persistence entity detailing predictive problem mitigation rules and safety warnings.
+ * Relies on a Many-To-One Foreign Key relationship pointing back to the core Destination.
+ */
 @Entity
 @Table(name = "travel_advisories")
 @Data

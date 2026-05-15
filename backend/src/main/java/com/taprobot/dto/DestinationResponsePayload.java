@@ -7,6 +7,11 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
+/**
+ * Compound Data Transfer Object used to serialize a localized travel graph.
+ * Prevents infinite recursion (StackOverflowError) by cleanly mapping persistent Hibernate entities
+ * into flat, safe nested objects for JSON conversion.
+ */
 @Data
 @Builder
 @NoArgsConstructor
@@ -19,7 +24,9 @@ public class DestinationResponsePayload {
     private List<TravelPackageDTO> packages;
     private List<TravelAdvisoryDTO> advisories;
 
-    // Internal mapping classes to prevent infinite recursion over persistent entity graphs
+    /**
+     * Internal DTO for decoupling TravelPackage persistence models.
+     */
     @Data
     @Builder
     @NoArgsConstructor
@@ -32,6 +39,9 @@ public class DestinationResponsePayload {
         private Integer durationDays;
     }
 
+    /**
+     * Internal DTO for decoupling TravelAdvisory persistence models.
+     */
     @Data
     @Builder
     @NoArgsConstructor

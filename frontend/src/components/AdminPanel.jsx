@@ -3,6 +3,15 @@ import PropTypes from "prop-types";
 
 const apiUrl = import.meta.env.VITE_BACKEND_BASE_URL;
 
+/**
+ * Administrative Control Center interface.
+ * Implements a secure Human-In-The-Loop (HITL) dashboard mapping unclassified user strings
+ * securely to backend MySQL validation layers and OpenNLP training commands.
+ * * @component
+ * @param {Object} props - The component properties.
+ * @param {Function} props.onClose - Callback function triggered to unmount the modal.
+ * @returns {JSX.Element} The rendered admin modal dashboard.
+ */
 const AdminPanel = ({ onClose }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [passcode, setPasscode] = useState("");
@@ -11,6 +20,10 @@ const AdminPanel = ({ onClose }) => {
   const [loading, setLoading] = useState(false);
   const [mappingInputs, setMappingInputs] = useState({});
 
+  /**
+   * Validates the session identity using environment-secured clearance keys.
+   * * @param {Event} e - The DOM synthetic event triggered by the login form.
+   */
   const handleLogin = (e) => {
     e.preventDefault();
     if (passcode === import.meta.env.VITE_ADMIN_PASSCODE) {
@@ -21,12 +34,20 @@ const AdminPanel = ({ onClose }) => {
     }
   };
 
+  /**
+   * Side-Effect: Executes initialization routines immediately upon successful authentication.
+   * Triggers parallel fetching of both pending queries and valid routing domains.
+   */
   useEffect(() => {
     if (isAuthenticated) {
       fetchDashboardData();
     }
   }, [isAuthenticated]);
 
+  /**
+   * Aggregates necessary operational parameters from the Spring Boot API.
+   * * @async
+   */
   const fetchDashboardData = async () => {
     setLoading(true);
     try {
@@ -50,10 +71,20 @@ const AdminPanel = ({ onClose }) => {
     }
   };
 
+  /**
+   * Updates controlled local state mapping Dropdown selections to specific target IDs.
+   * * @param {number} id - The unique primary key of the UnrecognizedQuery entity.
+   * @param {string} value - The selected target intent keyword string.
+   */
   const handleSelectChange = (id, value) => {
     setMappingInputs((prev) => ({ ...prev, [id]: value }));
   };
 
+  /**
+   * Triggers a hard deletion purge command back to the persistence layer.
+   * * @async
+   * @param {number} id - The ID of the isolated query sequence to discard.
+   */
   const handleDelete = async (id) => {
     if (
       !globalThis.confirm(
@@ -73,6 +104,12 @@ const AdminPanel = ({ onClose }) => {
     }
   };
 
+  /**
+   * Dispatches validation mappings to the Spring Boot endpoint, triggering
+   * disk updates and dynamic NLP in-memory re-compilation.
+   * * @async
+   * @param {number} id - The source ID mapping the unclassified execution sequence.
+   */
   const handleTrain = async (id) => {
     const intentKeyword = mappingInputs[id];
     if (!intentKeyword)
@@ -268,7 +305,11 @@ const AdminPanel = ({ onClose }) => {
   );
 };
 
+/**
+ * Prop validation boundary mapping strict interface structures for React testing constraints.
+ */
 AdminPanel.propTypes = {
+  /** Callback execution triggered to close the overlay */
   onClose: PropTypes.func.isRequired,
 };
 

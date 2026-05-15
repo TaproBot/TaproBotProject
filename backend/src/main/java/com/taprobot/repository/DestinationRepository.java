@@ -7,6 +7,9 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+/**
+ * Spring Data JPA repository interface facilitating native database operations for the Destination entity.
+ */
 @Repository
 public interface DestinationRepository extends JpaRepository<Destination, Integer> {
 
@@ -20,7 +23,11 @@ public interface DestinationRepository extends JpaRepository<Destination, Intege
     @Query("SELECT d FROM Destination d WHERE LOWER(REPLACE(d.name, ' ', '')) LIKE CONCAT('%', LOWER(REPLACE(?1, ' ', '')), '%')")
     List<Destination> findByFuzzyName(String name);
 
-    // Extracts normalized mapping strings efficiently for admin selection
+    /**
+     * Extracts normalized mapping strings efficiently for admin selection.
+     *
+     * @return Distinct list of destination names natively queried from the DB.
+     */
     @Query("SELECT DISTINCT d.name FROM Destination d")
     List<String> findAllDistinctDestinationNames();
 }
