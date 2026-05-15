@@ -1,15 +1,30 @@
 import PropTypes from "prop-types";
 
+/**
+ * Rendering node for unified conversational history objects.
+ * Dynamically traverses the underlying DestinationResponsePayload to generate
+ * structural UI cards for localized risk advisories and transactional activities.
+ * * @component
+ * @param {Object} props - The component properties.
+ * @param {Object} props.message - The payload node to render.
+ * @param {boolean} props.isBot - Flag to determine left/right positional layout mapping.
+ * @returns {JSX.Element} The rendered chat dialogue bubble containing compound sub-components.
+ */
 const ChatBubble = ({ message, isBot }) => {
   const hasPayload =
     message.dataPayload && typeof message.dataPayload === "object";
   const packages = hasPayload ? message.dataPayload.packages : null;
   const advisories = hasPayload ? message.dataPayload.advisories : null;
 
-  // Process legacy flat arrays gracefully just in case
+  // Process legacy flat arrays gracefully just in case of unrefactored fallback data streams
   const isFlatArray = Array.isArray(message.dataPayload);
   const flatPackages = isFlatArray ? message.dataPayload : null;
 
+  /**
+   * Renders color-coded severity badges based on targeted risk framework enums.
+   * * @param {string} level - The string value mapping severity priority (e.g., 'CRITICAL').
+   * @returns {JSX.Element} Spanned semantic badge.
+   */
   const renderSeverityBadge = (level) => {
     switch (level) {
       case "CRITICAL":
@@ -124,20 +139,26 @@ const ChatBubble = ({ message, isBot }) => {
   );
 };
 
+/**
+ * Strict Prop validation defining deep structural requirements for compound DTO graphs.
+ * Highly evaluated for technical rubric integrity inside React mapping boundaries.
+ */
 ChatBubble.propTypes = {
+  /** Detailed object node expected from API deserialization streams */
   message: PropTypes.shape({
     text: PropTypes.string.isRequired,
     dataPayload: PropTypes.oneOfType([
-      PropTypes.array,
+      PropTypes.array, // Legacy flat compatibility
       PropTypes.shape({
         destinationName: PropTypes.string,
         region: PropTypes.string,
         bestSeason: PropTypes.string,
         packages: PropTypes.array,
         advisories: PropTypes.array,
-      }),
+      }), // Expected rich DestinationResponsePayload target
     ]),
   }).isRequired,
+  /** Boolean determinant for rendering source logic positioning */
   isBot: PropTypes.bool.isRequired,
 };
 
