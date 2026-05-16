@@ -48,6 +48,7 @@ taprobot-ai/
 │   │   ├── entity/           # Fully mapped JPA entities with lazy fetch optimizations
 │   │   ├── repository/       # Indexed native JPA querying boundaries
 │   │   └── dto/              # Unified compound transfer payloads
+│   │   └── exception/        # Global error handling and custom API exceptions
 │   ├── src/main/resources/
 │   │   ├── application.properties # Database routing and ORM boundaries
 │   │   └── intents.train     # Baseline token corpus for OpenNLP compilation
