@@ -1,9 +1,9 @@
 package com.taprobot.controller;
 
+import com.taprobot.dto.UnrecognizedQueryResponse;
 import com.taprobot.dto.TrainRequest;
 import com.taprobot.exception.DuplicateEntryException;
 import com.taprobot.exception.TrainingException;
-import com.taprobot.entity.UnrecognizedQuery;
 import com.taprobot.service.AdminService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,10 +29,10 @@ public class AdminController {
     /**
      * Fetches all unresolved queries actively waiting in the administrative queue.
      *
-     * @return List of UnrecognizedQuery entities.
+     * @return List of UnrecognizedQueryResponse DTOs.
      */
     @GetMapping("/unrecognized")
-    public List<UnrecognizedQuery> getPendingQueries() {
+    public List<UnrecognizedQueryResponse> getPendingQueries() {
         log.debug("EVENT: [AdminController.getPendingQueries] Administrative fetch request intercepted.");
         return adminService.getPendingQueries();
     }
