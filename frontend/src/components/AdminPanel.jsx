@@ -1,8 +1,119 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 
 const apiUrl = import.meta.env.VITE_BACKEND_BASE_URL;
 
+/**
+ * Custom Searchable Dropdown Component.
+ * Replaces the native select element to allow administrators to filter through
+ * hundreds of potential intent parameters rapidly.
+ * * @component
+ * @param {Object} props - The component properties.
+ * @param {string} props.value - The currently selected intent value.
+ * @param {Function} props.onChange - Callback triggered when a new option is selected.
+ * @param {Array<string>} props.options - The complete list of available intent strings.
+ * @param {string} props.placeholder - The default text displayed when no selection is made.
+ * @returns {JSX.Element} The rendered searchable dropdown UI.
+ */
+const SearchableDropdown = ({ value, onChange, options, placeholder }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const dropdownRef = useRef(null);
+
+  /**
+   * Side-Effect: Manages the 'click outside' behavior to close the dropdown gracefully.
+   * Attaches an event listener to the document and cleans it up on unmount.
+   */
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  // Compute the filtered list dynamically based on the current search input
+  const filteredOptions = options.filter((opt) =>
+    opt.toLowerCase().includes(searchTerm.toLowerCase()),
+  );
+
+  return (
+    <div className="relative flex-grow min-w-[180px]" ref={dropdownRef}>
+      {/* Dropdown Trigger Button */}
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full text-left px-3 py-2 text-xs border border-sand-300 rounded-lg outline-none bg-white font-medium text-sand-800 flex justify-between items-center hover:border-sand-600 transition-colors shadow-sm"
+      >
+        <span className="truncate">{value || placeholder}</span>
+        <span className="ml-2 text-sand-500 text-[10px]">▼</span>
+      </button>
+
+      {/* Expandable Menu Overlay */}
+      {isOpen && (
+        <div className="absolute z-50 w-full mt-1 bg-white border border-sand-200 rounded-xl shadow-xl overflow-hidden animate-[fadeIn_0.15s_ease-out]">
+          <div className="p-2 bg-sand-50 border-b border-sand-200">
+            <input
+              type="text"
+              className="w-full px-3 py-1.5 text-xs border border-sand-300 rounded-md outline-none focus:border-sand-800 focus:ring-1 focus:ring-sand-800 transition-all bg-white"
+              placeholder="Search intents..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              autoFocus
+            />
+          </div>
+          <ul className="max-h-40 overflow-y-auto scrollbar-thin scrollbar-thumb-sand-300">
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map((opt) => (
+                <li
+                  key={opt}
+                  className="border-b border-sand-100 last:border-b-0"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onChange(opt);
+                      setIsOpen(false);
+                      setSearchTerm(""); // Reset search after selection
+                    }}
+                    className="w-full text-left px-3 py-2 text-xs text-sand-800 hover:bg-sand-100 cursor-pointer transition-colors focus:outline-none focus:bg-sand-100"
+                  >
+                    {opt}
+                  </button>
+                </li>
+              ))
+            ) : (
+              <li className="px-3 py-3 text-xs text-sand-500 text-center italic">
+                No matching intents found.
+              </li>
+            )}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
+
+SearchableDropdown.propTypes = {
+  value: PropTypes.string,
+  onChange: PropTypes.func.isRequired,
+  options: PropTypes.arrayOf(PropTypes.string).isRequired,
+  placeholder: PropTypes.string,
+};
+
+/**
+ * Administrative Control Center interface.
+ * Implements a secure Human-In-The-Loop (HITL) dashboard mapping unclassified user strings
+ * securely to backend MySQL validation layers and OpenNLP training commands.
+ * * @component
+ * @param {Object} props - The component properties.
+ * @param {Function} props.onClose - Callback function triggered to unmount the modal.
+ * @returns {JSX.Element} The rendered admin modal dashboard.
+ */
 const AdminPanel = ({ onClose }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [passcode, setPasscode] = useState("");
@@ -11,6 +122,10 @@ const AdminPanel = ({ onClose }) => {
   const [loading, setLoading] = useState(false);
   const [mappingInputs, setMappingInputs] = useState({});
 
+  /**
+   * Validates the session identity using environment-secured clearance keys.
+   * * @param {Event} e - The DOM synthetic event triggered by the login form.
+   */
   const handleLogin = (e) => {
     e.preventDefault();
     if (passcode === import.meta.env.VITE_ADMIN_PASSCODE) {
@@ -21,12 +136,20 @@ const AdminPanel = ({ onClose }) => {
     }
   };
 
+  /**
+   * Side-Effect: Executes initialization routines immediately upon successful authentication.
+   * Triggers parallel fetching of both pending queries and valid routing domains.
+   */
   useEffect(() => {
     if (isAuthenticated) {
       fetchDashboardData();
     }
   }, [isAuthenticated]);
 
+  /**
+   * Aggregates necessary operational parameters from the Spring Boot API.
+   * * @async
+   */
   const fetchDashboardData = async () => {
     setLoading(true);
     try {
@@ -50,10 +173,20 @@ const AdminPanel = ({ onClose }) => {
     }
   };
 
+  /**
+   * Updates controlled local state mapping custom Dropdown selections to specific target IDs.
+   * * @param {number} id - The unique primary key of the UnrecognizedQuery entity.
+   * @param {string} value - The selected target intent keyword string.
+   */
   const handleSelectChange = (id, value) => {
     setMappingInputs((prev) => ({ ...prev, [id]: value }));
   };
 
+  /**
+   * Triggers a hard deletion purge command back to the persistence layer.
+   * * @async
+   * @param {number} id - The ID of the isolated query sequence to discard.
+   */
   const handleDelete = async (id) => {
     if (
       !globalThis.confirm(
@@ -73,6 +206,12 @@ const AdminPanel = ({ onClose }) => {
     }
   };
 
+  /**
+   * Dispatches validation mappings to the Spring Boot endpoint, triggering
+   * disk updates and dynamic NLP in-memory re-compilation.
+   * * @async
+   * @param {number} id - The source ID mapping the unclassified execution sequence.
+   */
   const handleTrain = async (id) => {
     const intentKeyword = mappingInputs[id];
     if (!intentKeyword)
@@ -148,7 +287,9 @@ const AdminPanel = ({ onClose }) => {
 
   const getOperationalLogsUi = () => {
     return (
-      <div className="flex flex-col gap-3.5 pb-4">
+      <div className="flex flex-col gap-3.5 pb-20">
+        {" "}
+        {/* Added pb-20 to allow dropdown overlay space */}
         {queries.map((q) => (
           <div
             key={q.id}
@@ -162,21 +303,15 @@ const AdminPanel = ({ onClose }) => {
                 "{q.rawQuery}"
               </p>
             </div>
-            <div className="flex flex-wrap sm:flex-nowrap gap-2 pt-1.5 border-t border-sand-200/60">
-              <select
-                value={mappingInputs[q.id] || ""}
-                onChange={(e) => handleSelectChange(q.id, e.target.value)}
-                className="flex-grow px-3 py-2 text-xs border border-sand-300 rounded-lg outline-none focus:border-sand-800 bg-white font-medium text-sand-800 min-w-[140px]"
-              >
-                <option value="" disabled>
-                  -- Target Parameter --
-                </option>
-                {availableIntents.map((intent) => (
-                  <option key={intent} value={intent}>
-                    {intent}
-                  </option>
-                ))}
-              </select>
+            <div className="flex flex-wrap sm:flex-nowrap items-start gap-2 pt-1.5 border-t border-sand-200/60 relative">
+              {/* Refactored Searchable Dropdown Implementation */}
+              <SearchableDropdown
+                value={mappingInputs[q.id]}
+                onChange={(value) => handleSelectChange(q.id, value)}
+                options={availableIntents}
+                placeholder="-- Select Target Parameter --"
+              />
+
               <div className="flex gap-1.5 shrink-0 ml-auto">
                 <button
                   onClick={() => handleTrain(q.id)}
@@ -268,7 +403,11 @@ const AdminPanel = ({ onClose }) => {
   );
 };
 
+/**
+ * Prop validation boundary mapping strict interface structures for React testing constraints.
+ */
 AdminPanel.propTypes = {
+  /** Callback execution triggered to close the overlay */
   onClose: PropTypes.func.isRequired,
 };
 

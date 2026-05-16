@@ -7,6 +7,11 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Core relational entity representing a primary geographic travel destination.
+ * Acts as the parent node for One-To-Many relationships mapping localized travel packages and risk advisories.
+ * * Architectural Layer: Persistence / ORM
+ */
 @Entity
 @Table(name = "destinations")
 @Data

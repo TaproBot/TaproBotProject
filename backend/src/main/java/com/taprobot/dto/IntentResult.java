@@ -1,5 +1,11 @@
 package com.taprobot.dto;
 
-// A helper record class to hold both the intent and the confidence score
+/**
+ * A lightweight record class utilized by the OpenNLP inference engine.
+ * Encapsulates the categorized intent classification and its calculated mathematical probability.
+ *
+ * @param intent     The highest-scoring string category evaluated by the NLP model.
+ * @param confidence The decimal probability score indicating classification certainty.
+ */
 public record IntentResult(String intent, double confidence) {
 }

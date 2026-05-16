@@ -1,6 +1,18 @@
 import PropTypes from "prop-types";
 
+/**
+ * Pure presentational component that maps textual emotional themes
+ * into corresponding icon layouts, background colors, and CSS animations.
+ * * @component
+ * @param {Object} props - The component properties.
+ * @param {string} props.emotion - The current semantic emotional theme (e.g., "happy", "thinking").
+ * @returns {JSX.Element} The rendered avatar node.
+ */
 const BotAvatar = ({ emotion }) => {
+  /**
+   * Derives specific visual state utilities based on switch evaluation.
+   * * @returns {Object} An object containing Tailwind classes and unicode icons.
+   */
   const getAvatarConfig = () => {
     switch (emotion) {
       case "happy":
@@ -37,7 +49,11 @@ const BotAvatar = ({ emotion }) => {
   );
 };
 
+/**
+ * Prop validation boundary mapped against valid string formats.
+ */
 BotAvatar.propTypes = {
+  /** Expected semantic string mapping visual output states */
   emotion: PropTypes.string,
 };
 
