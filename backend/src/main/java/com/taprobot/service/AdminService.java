@@ -1,6 +1,7 @@
 package com.taprobot.service;
 
 import com.taprobot.exception.DuplicateEntryException;
+import com.taprobot.dto.UnrecognizedQueryResponse;
 import com.taprobot.exception.ResourceNotFoundException;
 import com.taprobot.exception.TrainingException;
 import com.taprobot.entity.UnrecognizedQuery;
@@ -42,13 +43,17 @@ public class AdminService {
     /**
      * Retrieves all ambiguous queries flagged for administrative review, ordered chronologically.
      *
-     * @return List of unresolved UnrecognizedQuery models.
+     * @return List of unresolved UnrecognizedQueryResponse DTOs.
      */
     @Transactional(readOnly = true)
-    public List<UnrecognizedQuery> getPendingQueries() {
+    public List<UnrecognizedQueryResponse> getPendingQueries() {
         log.debug("EVENT: [AdminService.getPendingQueries] Querying DB for unresolved sequences.");
         return unrecognizedRepo.findAllByOrderByCreatedAtDesc().stream()
                 .filter(q -> !q.getResolved())
+                .map(query -> new UnrecognizedQueryResponse(
+                        query.getId(), query.getRawQuery(), false,
+                        query.getResolvedAt(), query.getCreatedAt()
+                ))
                 .toList();
     }
 
